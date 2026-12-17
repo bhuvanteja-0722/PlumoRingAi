@@ -5,17 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111411">
   <script>
-    if(location.hash){
-      history.replaceState(null,'',location.pathname+location.search);
-      addEventListener('load',()=>setTimeout(()=>{
-        document.documentElement.style.scrollBehavior='auto';
-        window.scrollTo(0,0);
-        requestAnimationFrame(()=>document.documentElement.style.removeProperty('scroll-behavior'));
-      },100),{once:true});
-    }
+    // Client-side route navigation preserves deep links and avoids reloading the 3D models.
   </script>
   <meta name="description" content="PlumoRing AI — an interactive sensing-ring concept and pulmonary research workspace.">
-  <script>try{const t=localStorage.getItem('plumoring-finish');if(['gold','black','doomsday'].includes(t))document.documentElement.dataset.theme=t;const m=localStorage.getItem('plumoring-motion');if(['system','full','reduced'].includes(m))document.documentElement.dataset.motion=m}catch{}</script>
+  <script>try{const t=localStorage.getItem('plumoring-finish');if(['gold','black','doomsday','crimson','arctic','rose','athena','batman'].includes(t))document.documentElement.dataset.theme=t;const m=localStorage.getItem('plumoring-motion');if(['system','full','reduced'].includes(m))document.documentElement.dataset.motion=m}catch{}</script>
+  <script>
+    document.addEventListener('DOMContentLoaded',()=>{const theme=document.documentElement.dataset.theme||'gold';document.querySelectorAll('[data-finish]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.finish===theme)))});
+    document.addEventListener('click',event=>{const button=event.target.closest('[data-finish]');if(!button)return;const theme=button.dataset.finish;if(!['gold','black','doomsday','crimson','arctic','rose','athena','batman'].includes(theme))return;document.documentElement.dataset.theme=theme;document.body.dataset.theme=theme;document.querySelectorAll('[data-finish]').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.finish===theme)));const colors={gold:'#111411',black:'#090c0d',doomsday:'#0d1711',crimson:'#16090c',arctic:'#08131d',rose:'#1b1014',athena:'#17101e',batman:'#11100c'};document.querySelector('meta[name="theme-color"]').content=colors[theme];try{localStorage.setItem('plumoring-finish',theme)}catch{}});
+  </script>
   <title>PlumoRing AI — Health, within reach</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -91,7 +88,6 @@
     @media(max-width:760px){body{background:radial-gradient(ellipse at 52% 24%,color-mix(in srgb,var(--stage-glow) 7%,transparent) 0,transparent 39%),var(--paper);background-attachment:fixed}.hero{padding:38px 0 12px}.hero-copy{margin-bottom:10px}.hero-right{padding-top:54px}.stage{height:63vh;min-height:470px;max-height:650px}.stage-title{left:14px;top:15px}.stage-chip{top:16px;right:13px}.studio-note{left:14px;top:49px;bottom:auto}.model-controls{left:50%;bottom:11px}.explorer{border:0}.signal-story{border:0}.intelligence{border:0;background:transparent}}
     @media(prefers-reduced-motion:reduce){.empty-orbit,.empty-orbit span{animation:none}}
   </style>
-  <link rel="stylesheet" href="responsive.css">
   <style>
     /* Spatial interface: a shared atmospheric field with restrained glass controls. */
     body{background:radial-gradient(ellipse at 74% 12%,color-mix(in srgb,var(--stage-glow) 12%,transparent),transparent 36%),radial-gradient(ellipse at 22% 53%,#557c9822,transparent 38%),var(--paper)}
@@ -168,7 +164,7 @@
 
   <style>
     /* The anatomy is a first-class panel in the analysis workspace. */
-    .dashboard-main{grid-template-columns:minmax(0,1.04fr) minmax(390px,1.12fr) minmax(0,.84fr);grid-template-areas:"telemetry anatomy inference";align-items:stretch}
+    .dashboard-main{grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);grid-template-areas:"telemetry inference";align-items:stretch}
     .telemetry-panel{grid-area:telemetry;min-width:0}
     .analysis-anatomy{grid-area:anatomy;min-width:0;padding:23px 18px 18px;border-inline:1px solid var(--dashboard-line);scroll-margin-top:86px;background:radial-gradient(ellipse at 50% 31%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 46%)}
     .anatomy-panel-head{align-items:flex-start;margin-bottom:7px}
@@ -232,12 +228,12 @@
     .model-one-model-shell{margin-top:20px;padding:clamp(18px,2.5vw,30px);border:1px solid #ffffff18;border-radius:22px;background:linear-gradient(145deg,#ffffff0a,#ffffff03 62%,color-mix(in srgb,var(--accent) 7%,transparent));box-shadow:0 18px 55px #0002;backdrop-filter:blur(20px)}
     .model-one-model-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:22px;margin-bottom:21px}.model-one-model-heading h3{margin:8px 0 6px;color:var(--dashboard-text);font-size:clamp(20px,2.2vw,28px);letter-spacing:-.04em}.model-one-model-heading p{max-width:680px;margin:0;color:var(--dashboard-muted);font-size:10px;line-height:1.7}
     .model-one-model-badge{flex:none;padding:8px 10px;border:1px solid #bd9a5d55;border-radius:4px;color:#d7bd88;background:#bd9a5d0c;font:7px var(--mono);letter-spacing:.09em;text-align:center}
-    .model-one-model-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:14px;align-items:stretch}
+    .model-one-model-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:stretch}
     .model-one-input-panel,.model-one-result-panel{min-width:0;padding:17px;border:1px solid var(--dashboard-line);border-radius:8px;background:#101613a8}
     .model-one-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;color:var(--dashboard-muted);font:7px var(--mono);letter-spacing:.1em}.model-one-panel-heading b{color:var(--dashboard-text);font-weight:500}
     .model-one-input-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
     .model-one-input{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;align-items:center;min-width:0;padding:10px;border:1px solid var(--dashboard-line);border-radius:5px;background:var(--dashboard-raised)}
-    .model-one-input label{min-width:0;color:var(--dashboard-muted);font:7px var(--mono);letter-spacing:.055em}.model-one-input output{color:#87dbd2;font:600 12px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}.model-one-input output small{color:#a1bcb2;font-size:7px}
+    .model-one-input label{min-width:0;color:var(--dashboard-muted);font:8px var(--mono);letter-spacing:.045em}.model-one-input output{color:#87dbd2;font:600 12px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}.model-one-input output small{color:#a1bcb2;font-size:7px}
     .model-one-input input{grid-column:1/-1;width:100%;height:3px;margin:1px 0 0;appearance:none;background:linear-gradient(90deg,var(--accent) var(--fill,25%),#424a44 var(--fill,25%));border-radius:4px;cursor:pointer}.model-one-input input::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:#e5efdb;border:2px solid var(--accent)}.model-one-input input::-moz-range-thumb{width:8px;height:8px;border-radius:50%;background:#e5efdb;border:2px solid var(--accent)}
     .model-one-model-run{margin-top:12px}.model-one-result-panel{display:flex;flex-direction:column}.model-one-output-state{color:#d4b477;font:7px var(--mono);letter-spacing:.1em}.model-one-output-title{margin:9px 0 5px;color:var(--dashboard-text);font-size:clamp(17px,2vw,22px);line-height:1.2;letter-spacing:-.035em;overflow-wrap:anywhere}.model-one-output-note{margin:0;color:var(--dashboard-muted);font-size:8px;line-height:1.65}.model-one-output-score{display:flex;justify-content:space-between;gap:12px;margin-top:13px;padding-top:11px;border-top:1px solid var(--dashboard-line);color:var(--dashboard-muted);font:7px var(--mono)}.model-one-output-score b{color:var(--dashboard-text);font-weight:500;text-align:right}
     .model-one-class-scores{display:grid;gap:10px;margin-top:14px}.model-one-class-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 9px;color:var(--dashboard-muted);font:7px/1.45 var(--mono);letter-spacing:.025em}.model-one-class-row b{color:var(--dashboard-text);font-weight:400;font-variant-numeric:tabular-nums}.model-one-class-row i{grid-column:1/-1;height:4px;overflow:hidden;border-radius:4px;background:#ffffff14}.model-one-class-row i span{display:block;height:100%;border-radius:inherit;background:var(--chart)}
@@ -395,27 +391,296 @@
     .right-lung-callout{top:34%;right:6%}
     @media(max-width:760px){.heart-callout{top:57%;left:3%}.left-lung-callout{top:32%;left:3%}.right-lung-callout{top:32%;right:3%}.heart-callout:after,.left-lung-callout:after,.right-lung-callout:before{width:16px}}
   </style>
+  <style>
+    .model-one-input-note{grid-column:1/-1;margin:-5px 0 10px;color:var(--dashboard-muted);font-size:10px;line-height:1.6}
+    .reading-help{grid-column:1/-1;min-width:0;color:var(--dashboard-muted)}
+    .reading-help summary{width:max-content;max-width:100%;cursor:pointer;list-style:none;color:#9bc8a1;font:9px/1.5 var(--mono);letter-spacing:.025em}
+    .reading-help summary::-webkit-details-marker{display:none}
+    .reading-help summary:after{content:" +";color:#d2b476}
+    .reading-help[open] summary:after{content:" −"}
+    .reading-help p{margin:6px 0 1px;color:#c5cec7;font-size:10px;line-height:1.6;letter-spacing:0}.reading-help a{color:#9bc8a1;text-underline-offset:2px}
+    /* Make analysis controls and model explanations readable at a glance. */
+    .model-one-model-shell{font-size:15px}
+    .model-one-model-heading p,.model-one-input-note,.model-one-output-note,.model-one-rule-hypothesis p,.model-one-rule-guidance p,.model-one-disease-boundary p,.model-one-model-caveat{font-size:14px;line-height:1.65;font-weight:500}
+    .model-one-input label{font-size:12px;font-weight:700;color:#c3cec5}
+    .model-one-input output{font-size:16px;font-weight:700}
+    .model-one-input output small{font-size:11px;font-weight:700}
+    .model-one-input-range{grid-column:1/-1;color:#c2cec5;font:600 11px/1.4 var(--mono)}
+    .model-one-result-panel .model-one-panel-heading,.model-one-output-score,.model-one-rule-head,.model-one-rule-foot,.model-one-rule-guidance b,.model-one-disease-boundary>div span{font-size:11px;font-weight:700}
+    .model-one-class-row{font-size:12px;font-weight:600}.model-one-class-row b{font-size:13px;font-weight:700}.model-one-class-meaning{grid-column:1/-1;color:#c5cec7;font:500 13px/1.5 var(--sans)}
+    .model-one-rule-observations span{font-size:10px;font-weight:600}
+    .model-one-disease-boundary>div b{font-size:14px;font-weight:700}
+    .model-one-score-explainer{margin:10px 0 0;color:#d0d8d1;font-size:14px;line-height:1.6;font-weight:500}
+    .model-one-class-guide{margin-top:12px;padding:12px;border:1px solid var(--dashboard-line);border-radius:6px;background:#ffffff05}
+    .model-one-class-guide h5{margin:0 0 8px;color:var(--dashboard-text);font-size:15px;font-weight:750}
+    .model-one-class-guide ul{display:grid;gap:7px;margin:0;padding-left:20px;color:#c5cec7;font-size:13px;line-height:1.5}
+    .model-one-class-guide strong{color:var(--dashboard-text)}
+    @media(max-width:760px){.model-one-model-heading p,.model-one-input-note,.model-one-output-note,.model-one-rule-hypothesis p,.model-one-rule-guidance p,.model-one-disease-boundary p,.model-one-model-caveat{font-size:14px}.model-one-input label{font-size:12px}.model-one-class-row{font-size:12px}}
+    .dl-explainer{margin:20px 0 24px;padding:clamp(17px,2.5vw,28px);border:1px solid #a0c3a144;border-radius:12px;background:linear-gradient(135deg,#9bc8a10b,#101613a8 65%,#d2b47608)}
+    .dl-explainer h3{margin:8px 0 7px;color:var(--dashboard-text);font-size:clamp(19px,2.2vw,28px);letter-spacing:-.04em}
+    .dl-explainer-intro{max-width:860px;margin:0;color:var(--dashboard-muted);font-size:12px;line-height:1.7}
+    .dl-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+    .dl-steps article{padding:13px;border:1px solid var(--dashboard-line);border-radius:7px;background:#101613a8}
+    .dl-steps b,.dl-current b{color:#9bc8a1;font:7px var(--mono);letter-spacing:.1em}
+    .dl-steps p,.dl-current p{margin:7px 0 0;color:var(--dashboard-muted);font-size:11px;line-height:1.65}
+    .dl-current{margin-top:12px;padding:13px;border-left:2px solid #d2b476;background:#d2b4760a}
+    .study-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:14px}
+    .study-fact{min-width:0;padding-top:9px;border-top:1px solid var(--dashboard-line)}
+    .study-fact b{display:block;color:var(--dashboard-muted);font:8px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+    .study-fact span{display:block;margin-top:5px;color:var(--dashboard-text);font-size:10px;line-height:1.6}
+    .study-source{display:inline-flex;margin-top:12px;color:#9bc8a1;font:9px var(--mono);letter-spacing:.04em;text-decoration:underline;text-underline-offset:3px}
+    @media(max-width:760px){.dl-steps,.study-facts{grid-template-columns:minmax(0,1fr)}.dl-explainer{margin:14px 0;padding:15px}.dl-explainer-intro{font-size:11px}.dl-steps p,.dl-current p{font-size:10px}.model-one-input-note{font-size:9px}.reading-help p{font-size:11px}}
+    @media(max-width:520px){.model-one-input-grid{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <link rel="stylesheet" href="responsive.css">
 </head>
 <body>
-  <main class="page">
-    <header class="topbar">
-      <a class="wordmark" href="#top" aria-label="PlumoRing AI home"><span class="mark">p</span> PLUMORING <em>AI</em></a>
-      <nav class="main-nav" aria-label="Main navigation"><a href="#ring">The ring</a><a href="#architecture">Architecture</a><a href="#monitoring">Monitoring</a><a href="#deep-learning">Deep learning</a></nav>
-      <div class="top-meta"><span class="live"></span> Spatial health systems&nbsp; / &nbsp;Concept 01</div>
-    </header>
-    <span id="top"></span>
+  <div class="app-layout">
+    <aside class="app-sidebar" aria-label="Main navigation">
+      <a class="sidebar-brand" href="/?page=check" aria-label="PlumoRing AI home"><span class="mark">p</span><span>PLUMORING <em>AI</em></span></a>
+      <span class="sidebar-caption">RESPIRATORY RESEARCH</span>
+      <nav class="sidebar-nav">
+        <a href="/?page=check" data-page-link="check"><span class="nav-icon">⌖</span><span><b>Check &amp; chat</b><small>Explore readings</small></span><i>01</i></a>
+        <a href="/?page=marketing" data-page-link="marketing"><span class="nav-icon">◉</span><span><b>Ring &amp; anatomy</b><small>Concept showcase</small></span><i>02</i></a>
+        <a href="/?page=study" data-page-link="study"><span class="nav-icon">◫</span><span><b>Study data</b><small>Evidence &amp; methods</small></span><i>03</i></a>
+      </nav>
+      <div class="sidebar-bottom"><span class="live"></span><span>RESEARCH PROTOTYPE</span><a href="privacy.html">Privacy</a><a href="settings.html">Settings</a></div>
+    </aside>
+    <main class="page app-content">
+      <header class="page-topbar"><a class="wordmark" href="/?page=check"><span class="mark">p</span> PLUMORING <em>AI</em></a><div class="page-topbar-tools"><div class="finish-switch global-theme-switch" role="group" aria-label="Choose site theme"><button type="button" data-finish="gold" aria-pressed="true">01&nbsp; GOLD</button><button type="button" data-finish="black" aria-pressed="false">02&nbsp; ONYX</button><button type="button" data-finish="doomsday" aria-label="Doom mask finish" aria-pressed="false">03&nbsp; <svg class="finish-glyph doom-glyph" viewBox="0 0 40 32" aria-hidden="true"><path d="M8 3 20 1l12 2 4 7-4 17-12 4L8 27 4 10z"/><path d="m8 11 8 2-2 3-7-1m25-4-8 2 2 3 7-1M15 21h10l-2 5h-6z"/></svg></button><button type="button" data-finish="crimson" aria-label="Red and black finish" aria-pressed="false">04&nbsp; RED</button><button type="button" data-finish="arctic" aria-label="Midnight blue and ice white finish" aria-pressed="false">05&nbsp; ARCTIC</button><button type="button" data-finish="rose" aria-label="Blush rose finish" aria-pressed="false">06&nbsp; ROSE</button><button type="button" data-finish="athena" aria-label="Athena amethyst finish" aria-pressed="false">07&nbsp; ATHENA</button><button type="button" data-finish="batman" aria-label="Batman-inspired black and gold finish" aria-pressed="false">08&nbsp; <svg class="finish-glyph bat-glyph" viewBox="0 0 48 26" aria-hidden="true"><path d="M24 4 20 1l-2 9-7-6-1 11L1 10l4 13 9-3 10 5 10-5 9 3 4-13-9 5-1-11-7 6-2-9z"/></svg></button></div><div class="page-state"><span class="live"></span> EDUCATIONAL · NOT DIAGNOSTIC</div></div></header>
+      <span id="top"></span>
+      <section class="route-page check-page" data-page="check" aria-labelledby="check-page-title">
+        <div class="page-heading check-heading"><div><p class="eyebrow">PULMONARY RESEARCH WORKSPACE&nbsp; / &nbsp;01</p><h1 id="check-page-title">Understand your<br><span>signals in context.</span></h1><p>Explore a saved telemetry model, review readings in plain language, and ask the pulmonary research assistant questions.</p></div><div class="heading-mark"><span>MODEL 01</span><b>Research preview</b><small>not a diagnosis</small></div></div>
+
+<section class="model-one-model-shell" aria-labelledby="model-one-model-title">
+        <div class="model-one-model-heading">
+          <div><span class="dash-overline">MODEL 1&nbsp; / &nbsp;SE-RESNET · BIGRU · ATTENTION</span><h3 id="model-one-model-title">Temporal telemetry-state model.</h3><p>Enter the eight channels to run Model 1 and inspect its five state-class scores. A separate rules preview maps the current readings to illustrative pulmonary patterns; it is not disease output from the neural network.</p></div>
+          <span class="model-one-model-badge" id="model-one-model-runtime" aria-live="polite">CHECKING MODEL FILE</span>
+        </div>
+        <div class="model-one-model-grid">
+          <div class="model-one-input-panel">
+            <div class="model-one-panel-heading"><b>DEMO TELEMETRY INPUTS</b><span>ONE SNAPSHOT</span></div>
+            <p class="model-one-input-note">Open “What it measures” under any reading for a plain-language explanation. Wheeze and PM2.5 are companion/context inputs, not sensors built into this ring concept.</p>
+            <label class="activity-context-control" for="activity-context"><span><b>WHAT WERE YOU DOING?</b><small>Context helps explain the output; it does not change the saved model score.</small></span><select id="activity-context"><option value="unknown">Choose a context</option><option value="rest">Resting / seated</option><option value="light">Light activity</option><option value="exercise">Moderate or vigorous exercise</option><option value="sleep">Sleeping / overnight</option></select></label>
+            <div class="model-one-input-grid">
+              <div class="model-one-input"><label for="model-one-hr">HEART RATE · HR</label><output id="model-one-hr-value">72 <small>bpm</small></output><details class="reading-help"><summary>What it measures</summary><p>Heart rate is the number of pulse beats in one minute. A ring estimates the pulse from changing light in the finger; this is not an ECG tracing or a lung measurement.</p></details><input id="model-one-hr" data-model-one-sensor="hr" type="range" min="40" max="190" step="1" value="72" aria-label="Heart rate in beats per minute"></div>
+              <div class="model-one-input"><label for="model-one-spo2">OXYGEN SATURATION · SpO₂</label><output id="model-one-spo2-value">98 <small>%</small></output><details class="reading-help"><summary>What it measures</summary><p>SpO₂ estimates the share of oxygen-carrying hemoglobin in the blood that has oxygen attached. A pulse oximeter estimates it with light; movement, fit, circulation, skin temperature, skin tone and device quality can affect accuracy. It is not the total amount of oxygen in the blood. <a href="https://www.fda.gov/consumers/consumer-updates/pulse-oximeter-basics" target="_blank" rel="noreferrer">FDA: pulse oximeter basics ↗</a></p></details><input id="model-one-spo2" data-model-one-sensor="spo2" type="range" min="70" max="100" step="0.5" value="98" aria-label="Oxygen saturation percent"></div>
+              <div class="model-one-input"><label for="model-one-rr">RESPIRATION RATE · RR</label><output id="model-one-rr-value">15 <small>br/min</small></output><details class="reading-help"><summary>What it measures</summary><p>Respiration rate is the number of complete breaths (in and out) per minute. It describes breathing speed, not how well the lungs exchange oxygen. The proposed ring has no validated breathing-rate sensor.</p></details><input id="model-one-rr" data-model-one-sensor="rr" type="range" min="8" max="40" step="1" value="15" aria-label="Respiration rate per minute"></div>
+              <div class="model-one-input"><label for="model-one-wheeze">ACOUSTIC WHEEZE · COMPANION</label><output id="model-one-wheeze-value">0.3 <small>/ 10</small></output><details class="reading-help"><summary>What it measures</summary><p>A wheeze is a musical or whistling breathing sound that may occur when airways narrow. This 0–10 demo index is not a calibrated clinical score; it would require a microphone/audio model, which is not built into this ring.</p></details><input id="model-one-wheeze" data-model-one-sensor="wheeze" type="range" min="0" max="10" step="0.1" value="0.3" aria-label="Acoustic wheeze companion index"></div>
+              <div class="model-one-input"><label for="model-one-temp">SKIN TEMPERATURE DELTA</label><output id="model-one-temp-value">+0.20 <small>°C</small></output><details class="reading-help"><summary>What it measures</summary><p>This is a change in skin-surface temperature, in degrees Celsius, relative to a reference—not core body temperature and not a fever test. Room temperature, circulation and ring contact can change it.</p></details><input id="model-one-temp" data-model-one-sensor="temp" type="range" min="0" max="2.5" step="0.05" value="0.2" aria-label="Skin temperature change in degrees Celsius"></div>
+              <div class="model-one-input"><label for="model-one-imu">IMU MOTION · ACC</label><output id="model-one-imu-value">0.05 <small>g</small></output><details class="reading-help"><summary>What it measures</summary><p>An accelerometer measures movement and vibration. “g” is a unit of acceleration; 1 g is about 9.81 m/s². Motion can help flag activity or movement-related sensor noise, but it does not measure lung function.</p></details><input id="model-one-imu" data-model-one-sensor="imu" type="range" min="-3" max="3" step="0.05" value="0.05" aria-label="Motion acceleration in g"></div>
+              <div class="model-one-input"><label for="model-one-eda">SKIN CONDUCTANCE · EDA</label><output id="model-one-eda-value">0.12 <small>index</small></output><details class="reading-help"><summary>What it measures</summary><p>Electrodermal activity reflects changes in how easily the skin conducts electricity, often linked to sweat-gland activity. This demo uses an uncalibrated index; it is not a stress score or a pulmonary measurement.</p></details><input id="model-one-eda" data-model-one-sensor="eda" type="range" min="0" max="1" step="0.02" value="0.12" aria-label="Electrodermal activity index"></div>
+              <div class="model-one-input"><label for="model-one-pm25">AMBIENT PARTICLES · CONTEXT</label><output id="model-one-pm25-value">18 <small>µg/m³</small></output><details class="reading-help"><summary>What it measures</summary><p>PM₂.₅ is the mass concentration of airborne particles about 2.5 micrometers wide or smaller, in micrograms per cubic meter. It is environmental context from an external air sensor, not a ring reading or a disease test.</p></details><input id="model-one-pm25" data-model-one-sensor="pm25" type="range" min="0" max="250" step="1" value="18" aria-label="Ambient PM2.5 concentration"></div>
+            </div>
+            <button class="model-run model-one-model-run" id="model-one-model-run" type="button">RUN MODEL 1</button>
+          </div>
+          <aside class="model-one-result-panel" aria-labelledby="model-one-result-heading">
+            <div class="model-one-panel-heading"><b id="model-one-result-heading">NETWORK CLASS OUTPUT</b><span id="model-one-output-state" aria-live="polite">WAITING FOR INPUT</span></div>
+            <h4 class="model-one-output-title" id="model-one-top-class">Ready for a model run</h4>
+            <p class="model-one-output-note" id="model-one-output-note">The model output will appear here as a telemetry-state class, not a diagnosis.</p>
+            <div class="model-one-output-score"><span>TOP CLASS RAW SCORE · UNCALIBRATED</span><b id="model-one-top-score">—</b></div>
+            <p class="model-one-score-explainer">This is the model’s raw numeric output for a label. It is not a percent chance, disease probability, severity score, or measure of how ill someone is. Compare labels only as the network’s internal ranking.</p>
+            <p class="context-interpretation" id="activity-context-note" aria-live="polite">An activity-like model label does not prove you were exercising or rule out a health concern. Choose what you were doing and run the model for a context note.</p>
+            <details class="possible-causes" id="possible-causes">
+              <summary><span><b>Repeated readings can deserve follow-up</b><small>Possible causes to discuss · not model diagnoses</small><em class="cause-chips"><span>Asthma</span><span>COPD</span><span>Pneumonia / infection</span><span>Other causes</span></em></span><i aria-hidden="true">+</i></summary>
+              <div class="possible-causes-body"><p id="possible-causes-context">If readings repeatedly show a high pulse or fast breathing while you are resting, an “activity” label does not explain what you reported doing. A repeated pattern can merit a check with a clinician; this demo cannot identify its cause.</p><ul><li>Possible lung-related causes include asthma or COPD symptoms and respiratory infections such as pneumonia; symptoms and tests are needed to tell them apart.</li><li>Other possibilities include fever, recent exertion/recovery, dehydration, pain, anxiety, some medicines, anemia, or a heart-rhythm problem.</li></ul><p class="possible-causes-action">Repeated elevated readings are a reason to verify them with a reliable device after quiet rest and discuss persistent results with a clinician. They do not prove a disease. Severe breathing trouble, chest pain, fainting, blue or gray lips, or rapidly worsening symptoms need urgent medical attention.</p><a href="https://medlineplus.gov/ency/article/007855.htm" target="_blank" rel="noreferrer">MedlinePlus: fast heart rate ↗</a><span> · </span><a href="https://www.medlineplus.gov/ency/article/007198.htm" target="_blank" rel="noreferrer">rapid breathing ↗</a></div>
+            </details>
+            <div class="model-one-class-scores" id="model-one-class-scores" aria-label="Five raw, uncalibrated model class scores"></div>
+            <section class="model-one-class-guide" aria-label="Meaning of Model 1 output labels">
+              <h5>What the five output names mean</h5>
+              <ul><li><strong>Normal resting baseline:</strong> the supplied label for a resting-like sensor pattern; it does not certify health.</li><li><strong>Daily activity / exercise impact:</strong> the supplied label for an activity-like pattern; it does not measure fitness.</li><li><strong>Sudden breathing trouble / stress:</strong> a supplied class name only; it cannot identify breathlessness or stress clinically.</li><li><strong>Fever / lung infection alert:</strong> a supplied class name only; it cannot detect fever, pneumonia, or infection.</li><li><strong>Loose ring / bad reading (ignored):</strong> the supplied label for a possible poor-signal pattern; it does not reliably verify ring fit.</li></ul>
+              <p>The saved network has five fixed output classes. Adding asthma, COPD, pneumonia, or other disease classes requires retraining and participant-separated validation on correctly labeled clinical data. Merely adding names to this screen would create misleading predictions.</p>
+            </section>
+            <div class="model-one-rule-hypothesis" aria-live="polite">
+              <div class="model-one-rule-head"><span>EXPERIMENTAL PULMONARY PATTERN · DEMO RULES</span><span id="model-one-rule-state">WAITING FOR MODEL RUN</span></div>
+              <h5 id="model-one-rule-label">No pattern evaluated</h5>
+              <p id="model-one-rule-note">Run Model 1 to see the supplied rules’ separate pattern label. It is not a trained disease prediction.</p>
+              <div class="model-one-rule-observations" id="model-one-rule-observations"></div>
+              <div class="model-one-rule-guidance">
+                <div><b>IF YOU’RE CONCERNED</b><p>This demo cannot diagnose a condition. If breathing symptoms persist or concern you, consider a clinician check-up.</p></div>
+                <div><b>GENERAL LUNG-HEALTH STEPS</b><p>Reduce exposure to tobacco smoke, dust, strong fumes, and poor air quality where practical. Follow your clinician’s existing care plan; this demo cannot recommend treatment. <a href="https://www.nhlbi.nih.gov/education/BreatheBetter/look-out-for-your-lungs" target="_blank" rel="noreferrer">NHLBI lung-health guide ↗</a></p></div>
+              </div>
+              <small class="model-one-rule-foot">No disease probability is produced. Acoustic wheeze and PM2.5 are companion/context inputs, not sensors inside the ring.</small>
+            </div>
+            <div class="model-one-disease-boundary">
+              <div><span>PLUMORING PULMONARY RESEARCH</span><b>No validated personal disease probability</b></div>
+              <a href="#deep-learning">See lung research ↓</a>
+              <p>Our work focuses on pulmonary conditions. Current public datasets support separate COPD-flare, asthma-worsening, and apnea-event studies; they do not yet support a dependable diagnosis from ring readings.</p>
+              <p class="model-one-body-context">Height and weight are not inputs to Model 1 and do not change its output. Using them would require a separately trained and validated model.</p>
+            </div>
+            <p class="model-one-model-caveat"><strong>Research preview only.</strong> Model 1’s training dataset and held-out validation report were not included. The displayed values are raw, uncalibrated class scores, not disease probabilities; its “lung infection” class label is not a disease finding.</p>
+          </aside>
+        </div>
+        <div class="personal-tools" aria-label="Personal reading tools">
+          <section class="personal-tool" aria-labelledby="reading-history-title">
+            <div class="personal-tool-head"><b id="reading-history-title">READING HISTORY</b><span id="reading-history-count">THIS BROWSER · 0 SAVED</span></div>
+            <p class="personal-tool-note">Each model check is saved on this device only. Keep, export, or clear your last 100 snapshots at any time.</p>
+            <div class="personal-tool-actions"><button class="personal-tool-button primary" id="generate-insights" type="button" disabled>SUMMARIZE RECENT READINGS</button><button class="personal-tool-button" id="export-history" type="button">EXPORT JSON</button><button class="personal-tool-button" id="clear-history" type="button">CLEAR HISTORY</button></div>
+            <p class="personal-tool-status" id="assistant-status" aria-live="polite">Checking AI setup…</p>
+            <div class="insight-output" id="insight-output" hidden aria-live="polite"></div>
+            <ul class="reading-list" id="reading-history-list" aria-live="polite"></ul>
+          </section>
+          <section class="personal-tool" aria-labelledby="pulmonary-chat-title">
+            <div class="personal-tool-head"><b id="pulmonary-chat-title">PULMONARY RESEARCH CHAT</b><span>EDUCATIONAL · NOT DIAGNOSTIC</span></div>
+            <p class="personal-tool-note">Ask about common symptoms of a pulmonary condition or how this research works. These topic names are for education; the chatbot cannot identify disease from the readings.</p>
+            <div class="chat-topics" role="group" aria-label="Suggested pulmonary topics">
+              <button class="chat-topic" type="button" data-chat-question="What symptoms are common with asthma?">ASTHMA</button>
+              <button class="chat-topic" type="button" data-chat-question="What symptoms are common with COPD?">COPD</button>
+              <button class="chat-topic" type="button" data-chat-question="What symptoms are common with bronchitis?">BRONCHITIS</button>
+              <button class="chat-topic" type="button" data-chat-question="What symptoms are common with pneumonia?">PNEUMONIA</button>
+              <button class="chat-topic" type="button" data-chat-question="What symptoms are common with sleep apnea?">SLEEP APNEA</button>
+              <button class="chat-topic" type="button" data-chat-question="What does my PlumoRing model result mean?">MODEL RESULTS</button>
+            </div>
+            <label class="chat-language-control" for="chat-language">CHAT LANGUAGE
+              <select id="chat-language" aria-label="Choose the chatbot response language">
+                <option value="en-IN">English (India)</option><option value="hi-IN">हिन्दी · Hindi</option><option value="bn-IN">বাংলা · Bengali</option><option value="te-IN">తెలుగు · Telugu</option><option value="mr-IN">मराठी · Marathi</option><option value="ta-IN">தமிழ் · Tamil</option><option value="ur-IN">اردو · Urdu</option><option value="gu-IN">ગુજરાતી · Gujarati</option><option value="kn-IN">ಕನ್ನಡ · Kannada</option><option value="or-IN">ଓଡ଼ିଆ · Odia</option><option value="ml-IN">മലയാളം · Malayalam</option><option value="pa-IN">ਪੰਜਾਬੀ · Punjabi</option><option value="as-IN">অসমীয়া · Assamese</option><option value="ks-IN">کٲشُر · Kashmiri</option><option value="ne-IN">नेपाली · Nepali</option><option value="sd-IN">سنڌي · Sindhi</option><option value="kok-IN">कोंकणी · Konkani</option><option value="doi-IN">डोगरी · Dogri</option><option value="mni-IN">মেইতেই · Manipuri (Meitei)</option><option value="brx-IN">बड़ो · Bodo</option><option value="sa-IN">संस्कृतम् · Sanskrit</option><option value="mai-IN">मैथिली · Maithili</option><option value="sat-IN">ᱥᱟᱱᱛᱟᱲᱤ · Santali</option>
+              </select>
+            </label>
+            <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions text"><p class="chat-empty">Your conversation is saved in this browser. Start with a question below.</p></div>
+            <form id="chat-form">
+              <div class="chat-compose"><textarea id="chat-input" maxlength="1200" placeholder="Ask a question…" aria-label="Message for pulmonary research chatbot" required></textarea><button class="personal-tool-button" id="chat-mic" type="button" aria-label="Record a question by voice">MIC</button><button class="personal-tool-button primary" id="chat-send" type="submit" disabled>SEND</button></div>
+              <div class="chat-options"><label><input id="chat-include-readings" type="checkbox"> Include my latest saved readings</label><button class="personal-tool-button" id="clear-chat" type="button">CLEAR CHAT</button></div>
+            </form>
+            <p class="chat-disclosure">Choose from 22 Indian languages and English. When an AI key is configured, chat replies are requested in your selected language; quality varies by model and language. Without a key, local reference replies are English only. MIC uses your browser’s speech recognition; it fills the message and never sends it until you press Send. Replies can be read aloud with your browser’s available voices. <a href="privacy.html">Privacy details</a>.</p>
+            <p class="personal-tool-status" id="chat-status" aria-live="polite"></p>
+          </section>
+          <section class="personal-tool research-history-tool" aria-labelledby="research-history-title">
+            <div class="personal-tool-head"><b id="research-history-title">PULMONARY RESEARCH RUN HISTORY</b><span id="research-history-count">THIS BROWSER · 0 SAVED</span></div>
+            <p class="personal-tool-note">Save aggregate results from the disease-related dataset studies separately from personal readings. These are cohort-level research metrics, not predictions for a person.</p>
+            <div class="personal-tool-actions"><button class="personal-tool-button primary" id="save-research-snapshot" type="button">SAVE LATEST STUDY RESULTS</button><button class="personal-tool-button" id="export-research-history" type="button">EXPORT JSON</button><button class="personal-tool-button" id="clear-research-history" type="button">CLEAR RESEARCH HISTORY</button></div>
+            <p class="personal-tool-status" id="research-history-status" aria-live="polite">Available dataset studies will be summarized here when saved.</p>
+            <ul class="research-track-list" id="research-history-list" aria-live="polite"></ul>
+          </section>
+        </div>
+        <p class="model-one-model-footnote">INPUT PREPARATION&nbsp; / &nbsp;A single demo reading is repeated across 16 time steps to match the supplied model interface. The API also accepts a real 16 × 8 history; the rule preview evaluates its latest row only. Neither output is a diagnosis.</p>
+      </section>
+
+      </section>
+      <section class="route-page study-page" data-page="study" hidden aria-labelledby="study-page-title">
+        <div class="page-heading"><div><p class="eyebrow">PUBLIC DATA&nbsp; / &nbsp;02</p><h1 id="study-page-title">What the evidence<br><span>can support.</span></h1><p>Browse each pulmonary research track, its labels, inputs, evaluation and limits.</p></div><div class="heading-mark"><span>09 TRACKS</span><b>Separate questions</b><small>cohort research</small></div></div>
+    <section class="intelligence" id="research-monitoring" aria-labelledby="monitoring-title">
+      <div class="intelligence-intro">
+        <div><div class="section-kicker">03&nbsp; / &nbsp;Longitudinal pulmonary study</div><h2 id="monitoring-title">Follow the signal,<br><span>day by day.</span></h2></div>
+        <p>Review the pulmonary target, the available wearable-like channels, the participant-held-out model comparison, and the synchronized 3D anatomy. The public study is daily and multisensor; it is not a live ring stream.</p>
+      </div>
+      <div class="dashboard-shell">
+        <div class="dashboard-topline"><div class="dash-brand"><span class="dash-mark">✳</span><span>PLUMORING <b>AI</b><small>PULMONARY RESEARCH WORKSPACE</small></span></div><div class="model-state"><i></i><span id="pulmonary-model-state">CHECKING MODEL EVIDENCE</span></div></div>
+        <div class="dashboard-main">
+          <section class="telemetry-panel" aria-labelledby="telemetry-heading">
+            <div class="dash-panel-head"><div><span class="dash-overline">KNOWN-COPD COHORT · 7-DAY LOOKBACK</span><h3 id="telemetry-heading">Pulmonary flare study</h3></div><span class="demo-badge">DAILY · PUBLIC DATA</span></div>
+            <p class="replay-source">Study target: a clinically recorded moderate or severe COPD exacerbation in the next seven days, among people already diagnosed with COPD.</p>
+            <div class="pulmonary-signal-list" aria-label="Included ring-compatible reading families">
+              <article><span class="pulmonary-signal-icon">◉</span><div><b>Pulse + variability</b><small>PPG smartwatch · HR, stdRR, RMSSD</small></div><i>INCLUDED</i></article>
+              <article><span class="pulmonary-signal-icon">≈</span><div><b>Breathing rate</b><small>Night-time mattress sensor · daily index</small></div><i>INCLUDED</i></article>
+              <article><span class="pulmonary-signal-icon">⌁</span><div><b>Movement</b><small>Phone, shoes and watch · daily index</small></div><i>INCLUDED</i></article>
+              <article><span class="pulmonary-signal-icon">◌</span><div><b>Oxygen saturation</b><small>Spot reading · not ring-verified</small></div><i>LIMITED</i></article>
+            </div>
+            <div class="pulmonary-cohort-stats">
+              <div><b id="tolife-participants">86</b><span>MONITORED COPD PARTICIPANTS</span></div>
+              <div><b id="tolife-events">80</b><span>RECORDED FLARE EVENTS</span></div>
+              <div><b id="tolife-eligible">4,344</b><span>ELIGIBLE PARTICIPANT-DAYS</span></div>
+              <div><b id="tolife-positive">11</b><span>PEOPLE WITH POSITIVE DAYS</span></div>
+            </div>
+            <p class="replay-caveat">TOLIFE uses several non-ring devices. These channels resemble possible ring readings, but they do not establish that the proposed ring can measure them reliably.</p>
+          </section>
+
+          <aside class="inference-panel" aria-labelledby="inference-heading">
+            <div class="dash-panel-head"><div><span class="dash-overline">GROUPED PARTICIPANT-HELD-OUT EVALUATION</span><h3 id="inference-heading">Model readiness</h3></div><span class="latency-pill" id="model-window-label">5 FOLDS</span></div>
+            <div class="model-result-state" aria-live="polite">
+              <span class="result-eyebrow" id="pulmonary-eval-state">RESEARCH MODEL · NOT READY</span>
+              <h4>No dependable flare signal yet.</h4>
+              <p>The tested models did not outperform the no-skill reference on people held out from training. PlumoRing AI therefore returns no disease or risk result.</p>
+              <div class="result-pattern"><span>STUDY OUTCOME</span><b>COPD exacerbation · known COPD</b></div>
+              <div class="result-pattern"><span>BEST CANDIDATE</span><b id="best-model-name">Random forest</b></div>
+              <div class="result-pattern"><span>BEST ROC-AUC</span><b id="best-model-auc">0.487</b></div>
+              <div class="result-pattern"><span>BEST AVG PRECISION</span><b id="best-model-ap">0.017</b></div>
+              <div class="result-pattern"><span>NO-SKILL REFERENCE</span><b id="no-skill-ap">0.018</b></div>
+              <p class="result-caveat">This is not a COPD diagnosis, pneumonia/asthma detector, calibrated probability, medical alert, or care advice. No color or texture represents disease severity.</p>
+            </div>
+            <div class="model-footnote"><span class="lock-icon">⌁</span><span>Our disease research model stays evaluation-only. The separate supplied network below returns experimental telemetry-pattern scores.</span></div>
+          </aside>
+        </div>
+        <div class="dashboard-footer"><span>PUBLIC DAILY INDICES&nbsp; / &nbsp;NO LIVE RING STREAM</span><span>PLUMORING AI&nbsp; · &nbsp;RESEARCH PROTOTYPE</span></div>
+      </div>
+
+      <div class="intelligence-note"><span>PULMONARY-ONLY SCOPE</span><p>The strongest public wearable-like pulmonary outcome located is COPD exacerbation among people already diagnosed with COPD. Its readings are sparse daily summaries, and the held-out comparison failed; there is no validated ring-based disease detector.</p></div>
+    </section>
+
+
+<section class="study-section" id="deep-learning" aria-labelledby="study-title">
+      <div class="study-intro">
+        <div><div class="section-kicker">04&nbsp; / &nbsp;Pulmonary models, separated by evidence</div><h2 id="study-title">Use lung labels.<br><span>Respect signal limits.</span></h2></div>
+        <p>Only pulmonary outcomes belong in this project. A disease label must be paired with the same readings at the same time scale; unmatched hospital diagnoses, lung sounds, and derived symptom scores cannot fill that gap.</p>
+      </div>
+      <div class="glass-study" id="glass-study">
+        <div class="glass-study-top"><span>PLUMORING AI&nbsp; / &nbsp;PULMONARY EVIDENCE</span><span id="glass-study-active">01&nbsp; COPD FLARE FORECAST</span></div>
+        <div class="glass-shards" aria-label="Choose a pulmonary research track">
+          <button class="glass-shard active" type="button" data-study="copd">
+            <span>01&nbsp; / &nbsp;COPD EXACERBATION</span><strong>Known COPD<br>flare study</strong><i>86 people · clinical event labels</i><b>↗</b>
+          </button>
+          <button class="glass-shard" type="button" data-study="ppg">
+            <span>02&nbsp; / &nbsp;COPD + PPG</span><strong>Diagnosed COPD<br>vs controls</strong><i>4 COPD · 2 controls · 6 people</i><b>↗</b>
+          </button>
+          <button class="glass-shard" type="button" data-study="aamos">
+            <span>03&nbsp; / &nbsp;ASTHMA WORSENING</span><strong>Watch signals<br>+ weekly reports</strong><i>22 adults · MiBand3 dataset</i><b>↗</b>
+          </button>
+          <button class="glass-shard" type="button" data-study="osasud">
+            <span>04&nbsp; / &nbsp;APNEA EVENTS</span><strong>Overnight PPG<br>+ PSG labels</strong><i>30 stroke-unit patients</i><b>↗</b>
+          </button>
+          <button class="glass-shard" type="button" data-study="ring">
+            <span>05&nbsp; / &nbsp;TRUE RING DATA</span><strong>PPG<br>+ motion</strong><i id="healthring-study-count">Recovered ring cohort · no disease labels</i><b>↗</b>
+          </button>
+          <button class="glass-shard" type="button" data-study="bidmc">
+            <span>06&nbsp; / &nbsp;PPG BREATHING RATE</span><strong>Pulse<br>to breath</strong><i id="bidmc-study-count">ICU PPG · two manual breath readers</i><b>↗</b>
+          </button>
+          <button class="glass-shard" type="button" data-study="apneaSim"><span>07&nbsp; / &nbsp;SIMULATED APNEA</span><strong>PPG<br>+ breath holds</strong><i>20 healthy volunteers · controlled events</i><b>↗</b></button>
+          <button class="glass-shard" type="button" data-study="apneaEcg"><span>08&nbsp; / &nbsp;APNEA-ECG</span><strong>Overnight ECG<br>+ event labels</strong><i>70 records · 35 labeled records</i><b>↗</b></button>
+          <button class="glass-shard" type="button" data-study="emeuse"><span>09&nbsp; / &nbsp;EXTERNAL COPD</span><strong>Wearable vitals<br>+ clinical flares</strong><i>220 people · restricted participant data</i><b>↗</b></button>
+          <button class="glass-shard" type="button" data-study="eicu"><span>10&nbsp; / &nbsp;LARGE ICU DATASET CANDIDATE</span><strong>Clinical vitals<br>+ diagnoses</strong><i>200k+ encounters · access required</i><b>↗</b></button>
+          <button class="glass-shard" type="button" data-study="sepsis"><span>11&nbsp; / &nbsp;FIRST LABELED ICU MODEL</span><strong>Sepsis<br>early warning</strong><i>40,336 people · 1.55m hourly rows</i><b>↗</b></button>
+        </div>
+        <div class="glass-study-bottom">
+          <div class="study-detail">
+            <span class="dash-overline" id="study-detail-kicker">TOLIFE V2.0 · 5-FOLD PARTICIPANT SPLIT</span>
+            <h3 id="study-detail-title">Forecast a COPD flare only in known COPD.</h3>
+            <p id="study-detail-copy">TOLIFE contains daily indices and clinically recorded moderate/severe COPD exacerbations. We tested seven-day HR/HRV, breathing, movement and SpO₂-like inputs; participant-held-out scores did not beat the no-skill reference. No model is deployed.</p>
+            <div class="study-facts" aria-label="Dataset and study rationale">
+              <div class="study-fact"><b>What the dataset contains</b><span id="study-fact-dataset">86 people already diagnosed with COPD, daily monitoring indices and a clinical exacerbation register.</span></div>
+              <div class="study-fact"><b>Signals available</b><span id="study-fact-signals">Daily pulse, breathing, movement and limited oxygen estimates from non-ring devices.</span></div>
+              <div class="study-fact"><b>Research question</b><span id="study-fact-target">Can readings forecast a COPD flare in someone with known COPD?</span></div>
+              <div class="study-fact"><b>Why used / why limited</b><span id="study-fact-fit">Relevant pulmonary labels make this useful for research; failed held-out evaluation means it is not used as a live disease detector.</span></div>
+            </div>
+            <a class="study-source" id="study-source" href="https://zenodo.org/records/23263785" target="_blank" rel="noreferrer">Open TOLIFE dataset ↗</a>
+          </div>
+          <div class="evidence-stats">
+            <div><b id="metric-roc">0.487</b><span id="metric-roc-label">RANDOM FOREST · GROUPED ROC-AUC</span></div>
+            <div><b id="metric-logistic">0.426</b><span id="metric-logistic-label">LOGISTIC · GROUPED ROC-AUC</span></div>
+            <div><b id="metric-boosted">0.354</b><span id="metric-boosted-label">BOOSTED TREES · GROUPED ROC-AUC</span></div>
+            <div><b id="metric-ap">0.017</b><span id="metric-ap-label">BEST AVERAGE PRECISION · BASE 0.018</span></div>
+          </div>
+          <p class="ppg-metric-note" id="ppg-metric-note" hidden></p>
+        </div>
+        <div class="glass-cursor-glow" aria-hidden="true"></div>
+      </div>
+      <div class="study-foot"><span>RESEARCH BASELINES · NOT A PATIENT DIAGNOSIS</span><span id="study-model-version">TOLIFE V2.0 · 5-FOLD GROUPED EVALUATION</span></div>
+        <p class="study-disclaimer">These are separate research tasks; none is a patient-facing diagnosis or validated ring alert. The PhysioNet sepsis model is a separate ICU-only experiment and is not connected to the ring-reading checker. AAMOS-00 is retrospective asthma-worsening classification in adults already diagnosed with asthma. OSASUD labels apnea/hypopnea events during hospital sleep monitoring, not sleep-apnea diagnosis from this ring. COPD flare forecasts and event-window detection must not be presented as new disease diagnoses. No matched ring-reading pneumonia, bronchitis, or infection cohort was found. A separate 2026 COPD wearable study reported stronger results, but its participant data are restricted and those are the authors' results, not ours. Sources: <a href="https://zenodo.org/records/23263785" target="_blank" rel="noreferrer">TOLIFE v2.0</a> · <a href="https://journals.plos.org/digitalhealth/article?id=10.1371/journal.pdig.0001405" target="_blank" rel="noreferrer">eMEUSE-SANTÉ study</a> · <a href="https://datashare.ed.ac.uk/items/8478e384-fd1b-4a37-9555-0c6e1218e90b" target="_blank" rel="noreferrer">AAMOS-00</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9018698/" target="_blank" rel="noreferrer">OSASUD paper</a> · <a href="https://www.nature.com/articles/s41597-026-07289-x" target="_blank" rel="noreferrer">HealthRing</a> · <a href="https://physionet.org/content/bidmc/1.0.0/" target="_blank" rel="noreferrer">BIDMC PPG and respiration</a> · <a href="https://zenodo.org/records/18109876" target="_blank" rel="noreferrer">COPD PPG data</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10280226/" target="_blank" rel="noreferrer">Original 14-person PPG study</a>.</p>
+      <details class="study-dataset-candidates"><summary>Large disease-labeled datasets we found <span>Modality and label limits matter</span></summary><p>No single dataset contains every disease and every ring sensor. These are separate candidates; image datasets can support image models, not ring-vitals models.</p><ul><li><a href="https://physionet.org/content/eicu-crd/2.0/" target="_blank" rel="noreferrer"><b>eICU-CRD</b></a> · 200k+ ICU encounters, diagnoses and charted vitals. Candidate for a larger clinical-vitals study; credentialed access, CITI training and a data-use agreement are required. Not ring data.</li><li><a href="https://physionet.org/content/challenge-2019/1.0.0/" target="_blank" rel="noreferrer"><b>PhysioNet Sepsis Challenge 2019</b></a> · 40,336 ICU patients and about 1.55 million hourly rows; locally available here. We trained a separate sepsis early-warning baseline with a patient-held-out split. ICU labs/vitals are not ring readings; see the Sepsis model card above for actual metrics and limits.</li><li><a href="https://aimi.stanford.edu/datasets/chexpert-chest-x-rays" target="_blank" rel="noreferrer"><b>CheXpert</b></a> · 224,316 chest X-rays from 65,240 patients; 14 report-derived observations with uncertainty labels. Suitable for an image-only multi-label research model, not wearable inference.</li><li><a href="https://nihcc.app.box.com/v/ChestXray-NIHCC" target="_blank" rel="noreferrer"><b>NIH ChestX-ray14</b></a> · 112,120 X-rays from 30,805 patients and 14 report-mined thoracic labels. Labels are imperfect and not every label is a confirmed diagnosis.</li><li><a href="https://www.rsna.org/artificial-intelligence/ai-image-challenge/rsna-pneumonia-detection-challenge-2018" target="_blank" rel="noreferrer"><b>RSNA Pneumonia</b></a> · about 30,000 X-rays with pneumonia-focused radiologist annotations. A focused one-condition imaging task, not a ring model.</li><li><a href="https://physionet.org/content/mimic-cxr/2.1.0/" target="_blank" rel="noreferrer"><b>MIMIC-CXR</b></a> · 377,110 X-rays with radiology reports. Credentialed PhysioNet access; image-only input and report-derived labels.</li><li><a href="https://arxiv.org/abs/1901.07441" target="_blank" rel="noreferrer"><b>PadChest</b></a> · 160,868 X-rays with 174 radiographic findings and 19 differential diagnoses; reports are Spanish, and many labels are automatically assigned.</li></ul><p class="study-candidate-note">A “multi-disease” model can only return the specific labels in its training dataset. Its outputs must be called image findings or ICU-vitals research patterns as appropriate; they cannot be presented as every disease or as ring-confirmed diagnoses.</p></details>
+    </section>
+      </section>
+      <section class="route-page marketing-page" data-page="marketing" hidden aria-labelledby="marketing-page-title">
+        <div class="page-heading marketing-heading"><div><p class="eyebrow">PLUMORING AI&nbsp; / &nbsp;03</p><h1 id="marketing-page-title">A ring concept.<br><span>A research vision.</span></h1><p>Explore the proposed sensing system, rotate the anatomy models, and learn which lung conditions appear in separate public research tracks.</p></div><div class="heading-mark"><span>360°</span><b>Interactive concept</b><small>not a medical device</small></div></div>
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow">SPATIAL PHYSIOLOGY&nbsp; / &nbsp;01</p>
         <h1>Signals,<br><span>in motion.</span></h1>
         <p class="intro">Explore the ring concept, then review a pulmonary study built from public wearable readings and clinical COPD flare records.</p>
         <div class="hero-actions"><a href="#ring" class="text-link">Explore the ring <span>↘</span></a><a href="#body" class="text-link secondary-link">Enter body view <span>↘</span></a></div>
-        <div class="factline"><div class="fact"><b>04</b><span>Ring sensor systems</span></div><div class="fact"><b>05</b><span>Separate research tracks</span></div><div class="fact"><b>360°</b><span>Interactive assembly</span></div></div>
+        <div class="factline"><div class="fact"><b>04</b><span>Ring sensor systems</span></div><div class="fact"><b>09</b><span>Pulmonary research studies</span></div><div class="fact"><b>360°</b><span>Interactive assembly</span></div></div>
       </div>
       <div class="hero-right" id="ring">
         <div class="hero-right-head">
           <div class="stage-meta"><strong>PLUMORING AI</strong>&nbsp; · &nbsp;INTERACTIVE ASSEMBLY</div>
-          <div class="finish-switch" role="group" aria-label="Ring design"><button type="button" data-finish="gold" aria-pressed="true">01&nbsp; GOLD</button><button type="button" data-finish="black" aria-pressed="false">02&nbsp; ONYX</button><button type="button" data-finish="doomsday" aria-pressed="false">03&nbsp; DOOMSDAY</button></div>
+          <div class="finish-switch" role="group" aria-label="Ring design"><button type="button" data-finish="gold" aria-pressed="true">01&nbsp; GOLD</button><button type="button" data-finish="black" aria-pressed="false">02&nbsp; ONYX</button><button type="button" data-finish="doomsday" aria-label="Doom mask finish" aria-pressed="false">03&nbsp; <svg class="finish-glyph doom-glyph" viewBox="0 0 40 32" aria-hidden="true"><path d="M8 3 20 1l12 2 4 7-4 17-12 4L8 27 4 10z"/><path d="m8 11 8 2-2 3-7-1m25-4-8 2 2 3 7-1M15 21h10l-2 5h-6z"/></svg></button><button type="button" data-finish="crimson" aria-label="Red and black finish" aria-pressed="false">04&nbsp; RED</button><button type="button" data-finish="arctic" aria-label="Midnight blue and ice white finish" aria-pressed="false">05&nbsp; ARCTIC</button><button type="button" data-finish="rose" aria-label="Blush rose finish" aria-pressed="false">06&nbsp; ROSE</button><button type="button" data-finish="athena" aria-label="Athena amethyst finish" aria-pressed="false">07&nbsp; ATHENA</button><button type="button" data-finish="batman" aria-label="Batman-inspired black and gold finish" aria-pressed="false">08&nbsp; <svg class="finish-glyph bat-glyph" viewBox="0 0 48 26" aria-hidden="true"><path d="M24 4 20 1l-2 9-7-6-1 11L1 10l4 13 9-3 10 5 10-5 9 3 4-13-9 5-1-11-7 6-2-9z"/></svg></button></div>
         </div>
         <div class="stage" id="viewer" aria-label="Interactive 3D model of the PlumoRing AI smart ring">
           <div id="stage"></div>
@@ -467,35 +732,10 @@
         <article class="signal-card"><span class="signal-icon temp-icon">⌖</span><span class="signal-tag">03 / SKIN TEMP + EDA</span><h3>Contact-level<br>changes.</h3><p>An NTC sensor follows skin-temperature shifts while dry electrodes capture changes in skin conductance.</p><span class="signal-foot">TEMP DELTA · SKIN CONDUCTANCE</span></article>
       </div>
     </section>
-    <section class="intelligence" id="monitoring" aria-labelledby="monitoring-title">
-      <div class="intelligence-intro">
-        <div><div class="section-kicker">03&nbsp; / &nbsp;Longitudinal pulmonary study</div><h2 id="monitoring-title">Follow the signal,<br><span>day by day.</span></h2></div>
-        <p>Review the pulmonary target, the available wearable-like channels, the participant-held-out model comparison, and the synchronized 3D anatomy. The public study is daily and multisensor; it is not a live ring stream.</p>
-      </div>
-      <div class="dashboard-shell">
-        <div class="dashboard-topline"><div class="dash-brand"><span class="dash-mark">✳</span><span>PLUMORING <b>AI</b><small>PULMONARY RESEARCH WORKSPACE</small></span></div><div class="model-state"><i></i><span id="pulmonary-model-state">CHECKING MODEL EVIDENCE</span></div></div>
-        <div class="dashboard-main">
-          <section class="telemetry-panel" aria-labelledby="telemetry-heading">
-            <div class="dash-panel-head"><div><span class="dash-overline">KNOWN-COPD COHORT · 7-DAY LOOKBACK</span><h3 id="telemetry-heading">Pulmonary flare study</h3></div><span class="demo-badge">DAILY · PUBLIC DATA</span></div>
-            <p class="replay-source">Study target: a clinically recorded moderate or severe COPD exacerbation in the next seven days, among people already diagnosed with COPD.</p>
-            <div class="pulmonary-signal-list" aria-label="Included ring-compatible reading families">
-              <article><span class="pulmonary-signal-icon">◉</span><div><b>Pulse + variability</b><small>PPG smartwatch · HR, stdRR, RMSSD</small></div><i>INCLUDED</i></article>
-              <article><span class="pulmonary-signal-icon">≈</span><div><b>Breathing rate</b><small>Night-time mattress sensor · daily index</small></div><i>INCLUDED</i></article>
-              <article><span class="pulmonary-signal-icon">⌁</span><div><b>Movement</b><small>Phone, shoes and watch · daily index</small></div><i>INCLUDED</i></article>
-              <article><span class="pulmonary-signal-icon">◌</span><div><b>Oxygen saturation</b><small>Spot reading · not ring-verified</small></div><i>LIMITED</i></article>
-            </div>
-            <div class="pulmonary-cohort-stats">
-              <div><b id="tolife-participants">86</b><span>MONITORED COPD PARTICIPANTS</span></div>
-              <div><b id="tolife-events">80</b><span>RECORDED FLARE EVENTS</span></div>
-              <div><b id="tolife-eligible">4,344</b><span>ELIGIBLE PARTICIPANT-DAYS</span></div>
-              <div><b id="tolife-positive">11</b><span>PEOPLE WITH POSITIVE DAYS</span></div>
-            </div>
-            <p class="replay-caveat">TOLIFE uses several non-ring devices. These channels resemble possible ring readings, but they do not establish that the proposed ring can measure them reliably.</p>
-          </section>
-          <section class="analysis-anatomy" id="body" aria-labelledby="body-title">
+<section class="analysis-anatomy" id="body" aria-labelledby="body-title">
             <div class="dash-panel-head anatomy-panel-head">
               <div><span class="dash-overline">ILLUSTRATIVE ANATOMY · NOT A SCAN</span><h3 id="body-title">Heart &amp; lungs</h3></div>
-              <span class="anatomy-live"><i></i><b id="organ-load-status">LOADING ANATOMY</b></span>
+              <span class="anatomy-live"><i></i><b id="organ-load-status">3D ANATOMY LOADS ON APPROACH</b></span>
             </div>
             <p class="anatomy-intro">Both organs remain interactive and animated. Motion uses clearly labeled illustrative defaults; no patient readings or disease output currently drive this model.</p>
             <div class="organ-viewport" id="organ-viewport" aria-label="Interactive 3D heart and lungs. Drag to orbit and scroll to zoom.">
@@ -560,176 +800,62 @@
                 <div><span>ILLUSTRATIVE PULSE</span><b id="heart-rate-value">72 <small>BPM</small></b></div>
                 <div><span>ILLUSTRATIVE BREATH RATE</span><b id="breath-rate-value">15 <small>/ MIN</small></b></div>
               </div>
+              <div class="anatomy-rate-controls" aria-label="Illustrative animation controls">
+                <label for="heart-rate-control"><span>Heart animation speed <small>beats per minute</small></span><output id="heart-rate-control-value" for="heart-rate-control">72 bpm</output><input id="heart-rate-control" type="range" min="45" max="150" step="1" value="72" aria-describedby="rate-demo-note"></label>
+                <label for="breath-rate-control"><span>Breathing animation speed <small>breaths per minute</small></span><output id="breath-rate-control-value" for="breath-rate-control">15 / min</output><input id="breath-rate-control" type="range" min="8" max="36" step="1" value="15" aria-describedby="rate-demo-note"></label>
+              </div>
+              <aside class="rate-education" aria-live="polite"><span class="rate-education-kicker">HOW TO READ THIS DEMO</span><p id="rate-demo-note">These sliders change an anatomy animation only. A proposed ring could trend pulse with optical PPG, movement with an accelerometer, and skin temperature; breathing estimates from PPG would need separate validation. It cannot identify a disease.</p><p class="rate-reference">Adult resting reference examples: heart rate 60–100 bpm; breathing 12–20 per minute. Age, activity, symptoms, medicines, and health conditions matter. <a href="https://medlineplus.gov/ency/article/007855.htm" target="_blank" rel="noreferrer">Heart-rate causes</a> · <a href="https://medlineplus.gov/ency/article/007198.htm" target="_blank" rel="noreferrer">Breathing-rate causes</a>.</p></aside>
               <div class="anatomy-actions">
                 <span class="anatomy-motion-note">DEFAULT MOTION&nbsp; · &nbsp;NO PATIENT DATA</span>
                 <div class="organ-buttons"><button class="spatial-button" id="organ-motion" type="button" aria-pressed="true">Ⅱ&nbsp; PAUSE MOTION</button><button class="spatial-button" id="organ-reset" type="button">RESET VIEW</button></div>
               </div>
+              <div class="heartbeat-trace" aria-label="Illustrative animated heartbeat line, not patient data"><span>ILLUSTRATIVE HEARTBEAT&nbsp; · &nbsp;NOT A LIVE ECG</span><svg viewBox="0 0 720 56" preserveAspectRatio="none" aria-hidden="true"><path class="trace-base" d="M0 28 H720"/><path class="trace-pulse" d="M0 28 H190 L214 28 L229 24 L242 32 L258 28 H300 L318 28 L332 4 L349 52 L367 20 L382 28 H720"/></svg></div>
               <small class="anatomy-credit">Heart: Sourav Pan · lungs: kbrowne · <a href="https://3d.nih.gov/entries/3DPX-022787" target="_blank" rel="noreferrer">NIH 3D heart</a> · <a href="https://3d.nih.gov/entries/3DPX-013408" target="_blank" rel="noreferrer">Visible Human lungs</a> · CC BY 4.0 · materials adapted</small>
             </div>
-          </section>
-          <aside class="inference-panel" aria-labelledby="inference-heading">
-            <div class="dash-panel-head"><div><span class="dash-overline">GROUPED PARTICIPANT-HELD-OUT EVALUATION</span><h3 id="inference-heading">Model readiness</h3></div><span class="latency-pill" id="model-window-label">5 FOLDS</span></div>
-            <div class="model-result-state" aria-live="polite">
-              <span class="result-eyebrow" id="pulmonary-eval-state">RESEARCH MODEL · NOT READY</span>
-              <h4>No dependable flare signal yet.</h4>
-              <p>The tested models did not outperform the no-skill reference on people held out from training. PlumoRing AI therefore returns no disease or risk result.</p>
-              <div class="result-pattern"><span>STUDY OUTCOME</span><b>COPD exacerbation · known COPD</b></div>
-              <div class="result-pattern"><span>BEST CANDIDATE</span><b id="best-model-name">Random forest</b></div>
-              <div class="result-pattern"><span>BEST ROC-AUC</span><b id="best-model-auc">0.487</b></div>
-              <div class="result-pattern"><span>BEST AVG PRECISION</span><b id="best-model-ap">0.017</b></div>
-              <div class="result-pattern"><span>NO-SKILL REFERENCE</span><b id="no-skill-ap">0.018</b></div>
-              <p class="result-caveat">This is not a COPD diagnosis, pneumonia/asthma detector, calibrated probability, medical alert, or care advice. No color or texture represents disease severity.</p>
-            </div>
-            <div class="model-footnote"><span class="lock-icon">⌁</span><span>Our disease research model stays evaluation-only. The separate supplied network below returns experimental telemetry-pattern scores.</span></div>
-          </aside>
-        </div>
-        <div class="dashboard-footer"><span>PUBLIC DAILY INDICES&nbsp; / &nbsp;NO LIVE RING STREAM</span><span>PLUMORING AI&nbsp; · &nbsp;RESEARCH PROTOTYPE</span></div>
-      </div>
-      <section class="model-one-model-shell" aria-labelledby="model-one-model-title">
-        <div class="model-one-model-heading">
-          <div><span class="dash-overline">MODEL 1&nbsp; / &nbsp;SE-RESNET · BIGRU · ATTENTION</span><h3 id="model-one-model-title">Temporal telemetry-state model.</h3><p>Enter the eight channels to run Model 1 and inspect its five state-class scores. A separate rules preview maps the current readings to illustrative pulmonary patterns; it is not disease output from the neural network.</p></div>
-          <span class="model-one-model-badge" id="model-one-model-runtime" aria-live="polite">CHECKING MODEL FILE</span>
-        </div>
-        <div class="model-one-model-grid">
-          <div class="model-one-input-panel">
-            <div class="model-one-panel-heading"><b>DEMO TELEMETRY INPUTS</b><span>ONE SNAPSHOT</span></div>
-            <div class="model-one-input-grid">
-              <div class="model-one-input"><label for="model-one-hr">HEART RATE · HR</label><output id="model-one-hr-value">72 <small>bpm</small></output><input id="model-one-hr" data-model-one-sensor="hr" type="range" min="40" max="190" step="1" value="72" aria-label="Heart rate in beats per minute"></div>
-              <div class="model-one-input"><label for="model-one-spo2">OXYGEN SATURATION · SpO₂</label><output id="model-one-spo2-value">98 <small>%</small></output><input id="model-one-spo2" data-model-one-sensor="spo2" type="range" min="70" max="100" step="0.5" value="98" aria-label="Oxygen saturation percent"></div>
-              <div class="model-one-input"><label for="model-one-rr">RESPIRATION RATE · RR</label><output id="model-one-rr-value">15 <small>br/min</small></output><input id="model-one-rr" data-model-one-sensor="rr" type="range" min="8" max="40" step="1" value="15" aria-label="Respiration rate per minute"></div>
-              <div class="model-one-input"><label for="model-one-wheeze">ACOUSTIC WHEEZE · COMPANION</label><output id="model-one-wheeze-value">0.3 <small>/ 10</small></output><input id="model-one-wheeze" data-model-one-sensor="wheeze" type="range" min="0" max="10" step="0.1" value="0.3" aria-label="Acoustic wheeze companion index"></div>
-              <div class="model-one-input"><label for="model-one-temp">SKIN TEMPERATURE DELTA</label><output id="model-one-temp-value">+0.20 <small>°C</small></output><input id="model-one-temp" data-model-one-sensor="temp" type="range" min="0" max="2.5" step="0.05" value="0.2" aria-label="Skin temperature change in degrees Celsius"></div>
-              <div class="model-one-input"><label for="model-one-imu">IMU MOTION · ACC</label><output id="model-one-imu-value">0.05 <small>g</small></output><input id="model-one-imu" data-model-one-sensor="imu" type="range" min="-3" max="3" step="0.05" value="0.05" aria-label="Motion acceleration in g"></div>
-              <div class="model-one-input"><label for="model-one-eda">SKIN CONDUCTANCE · EDA</label><output id="model-one-eda-value">0.12 <small>index</small></output><input id="model-one-eda" data-model-one-sensor="eda" type="range" min="0" max="1" step="0.02" value="0.12" aria-label="Electrodermal activity index"></div>
-              <div class="model-one-input"><label for="model-one-pm25">AMBIENT PARTICLES · CONTEXT</label><output id="model-one-pm25-value">18 <small>µg/m³</small></output><input id="model-one-pm25" data-model-one-sensor="pm25" type="range" min="0" max="250" step="1" value="18" aria-label="Ambient PM2.5 concentration"></div>
-            </div>
-            <button class="model-run model-one-model-run" id="model-one-model-run" type="button">RUN MODEL 1</button>
-          </div>
-          <aside class="model-one-result-panel" aria-labelledby="model-one-result-heading">
-            <div class="model-one-panel-heading"><b id="model-one-result-heading">NETWORK CLASS OUTPUT</b><span id="model-one-output-state" aria-live="polite">WAITING FOR INPUT</span></div>
-            <h4 class="model-one-output-title" id="model-one-top-class">Ready for a model run</h4>
-            <p class="model-one-output-note" id="model-one-output-note">The model output will appear here as a telemetry-state class, not a diagnosis.</p>
-            <div class="model-one-output-score"><span>TOP CLASS SCORE · UNCALIBRATED</span><b id="model-one-top-score">—</b></div>
-            <div class="model-one-class-scores" id="model-one-class-scores" aria-label="Five uncalibrated model class scores displayed as percentages"></div>
-            <div class="model-one-rule-hypothesis" aria-live="polite">
-              <div class="model-one-rule-head"><span>EXPERIMENTAL PULMONARY PATTERN · DEMO RULES</span><span id="model-one-rule-state">WAITING FOR MODEL RUN</span></div>
-              <h5 id="model-one-rule-label">No pattern evaluated</h5>
-              <p id="model-one-rule-note">Run Model 1 to see the supplied rules’ separate pattern label. It is not a trained disease prediction.</p>
-              <div class="model-one-rule-observations" id="model-one-rule-observations"></div>
-              <div class="model-one-rule-guidance">
-                <div><b>IF YOU’RE CONCERNED</b><p>This demo cannot diagnose a condition. If breathing symptoms persist or concern you, consider a clinician check-up.</p></div>
-                <div><b>GENERAL LUNG-HEALTH STEPS</b><p>Reduce exposure to tobacco smoke, dust, strong fumes, and poor air quality where practical. Follow your clinician’s existing care plan; this demo cannot recommend treatment. <a href="https://www.nhlbi.nih.gov/education/BreatheBetter/look-out-for-your-lungs" target="_blank" rel="noreferrer">NHLBI lung-health guide ↗</a></p></div>
-              </div>
-              <small class="model-one-rule-foot">No disease probability is produced. Acoustic wheeze and PM2.5 are companion/context inputs, not sensors inside the ring.</small>
-            </div>
-            <div class="model-one-disease-boundary">
-              <div><span>PLUMORING PULMONARY RESEARCH</span><b>No validated personal disease probability</b></div>
-              <a href="#deep-learning">See lung research ↓</a>
-              <p>Our work focuses on pulmonary conditions. Current public datasets support separate COPD-flare, asthma-worsening, and apnea-event studies; they do not yet support a dependable diagnosis from ring readings.</p>
-              <p class="model-one-body-context">Height and weight are not inputs to Model 1 and do not change its output. Using them would require a separately trained and validated model.</p>
-            </div>
-            <p class="model-one-model-caveat"><strong>Research preview only.</strong> Model 1’s training dataset and held-out validation report were not included. The displayed percentages are uncalibrated class scores, not disease probabilities; its “lung infection” class label is not a disease finding.</p>
-          </aside>
-        </div>
-        <div class="personal-tools" aria-label="Personal reading tools">
-          <section class="personal-tool" aria-labelledby="reading-history-title">
-            <div class="personal-tool-head"><b id="reading-history-title">READING HISTORY</b><span id="reading-history-count">THIS BROWSER · 0 SAVED</span></div>
-            <p class="personal-tool-note">Each model check is saved on this device only. Keep, export, or clear your last 100 snapshots at any time.</p>
-            <div class="personal-tool-actions"><button class="personal-tool-button primary" id="generate-insights" type="button" disabled>SUMMARIZE RECENT READINGS</button><button class="personal-tool-button" id="export-history" type="button">EXPORT JSON</button><button class="personal-tool-button" id="clear-history" type="button">CLEAR HISTORY</button></div>
-            <p class="personal-tool-status" id="assistant-status" aria-live="polite">Checking AI setup…</p>
-            <div class="insight-output" id="insight-output" hidden aria-live="polite"></div>
-            <ul class="reading-list" id="reading-history-list" aria-live="polite"></ul>
-          </section>
-          <section class="personal-tool" aria-labelledby="pulmonary-chat-title">
-            <div class="personal-tool-head"><b id="pulmonary-chat-title">PULMONARY RESEARCH CHAT</b><span>EDUCATIONAL · NOT DIAGNOSTIC</span></div>
-            <p class="personal-tool-note">Ask about common symptoms of a pulmonary condition or how this research works. These topic names are for education; the chatbot cannot identify disease from the readings.</p>
-            <div class="chat-topics" role="group" aria-label="Suggested pulmonary topics">
-              <button class="chat-topic" type="button" data-chat-question="What symptoms are common with asthma?">ASTHMA</button>
-              <button class="chat-topic" type="button" data-chat-question="What symptoms are common with COPD?">COPD</button>
-              <button class="chat-topic" type="button" data-chat-question="What symptoms are common with bronchitis?">BRONCHITIS</button>
-              <button class="chat-topic" type="button" data-chat-question="What symptoms are common with pneumonia?">PNEUMONIA</button>
-              <button class="chat-topic" type="button" data-chat-question="What symptoms are common with sleep apnea?">SLEEP APNEA</button>
-              <button class="chat-topic" type="button" data-chat-question="What does my PlumoRing model result mean?">MODEL RESULTS</button>
-            </div>
-            <label class="chat-language-control" for="chat-language">CHAT LANGUAGE
-              <select id="chat-language" aria-label="Choose the chatbot response language">
-                <option value="en-IN">English (India)</option><option value="hi-IN">हिन्दी · Hindi</option><option value="bn-IN">বাংলা · Bengali</option><option value="te-IN">తెలుగు · Telugu</option><option value="mr-IN">मराठी · Marathi</option><option value="ta-IN">தமிழ் · Tamil</option><option value="ur-IN">اردو · Urdu</option><option value="gu-IN">ગુજરાતી · Gujarati</option><option value="kn-IN">ಕನ್ನಡ · Kannada</option><option value="or-IN">ଓଡ଼ିଆ · Odia</option><option value="ml-IN">മലയാളം · Malayalam</option><option value="pa-IN">ਪੰਜਾਬੀ · Punjabi</option><option value="as-IN">অসমীয়া · Assamese</option><option value="ks-IN">کٲشُر · Kashmiri</option><option value="ne-IN">नेपाली · Nepali</option><option value="sd-IN">سنڌي · Sindhi</option><option value="kok-IN">कोंकणी · Konkani</option><option value="doi-IN">डोगरी · Dogri</option><option value="mni-IN">মেইতেই · Manipuri (Meitei)</option><option value="brx-IN">बड़ो · Bodo</option><option value="sa-IN">संस्कृतम् · Sanskrit</option><option value="mai-IN">मैथिली · Maithili</option><option value="sat-IN">ᱥᱟᱱᱛᱟᱲᱤ · Santali</option>
-              </select>
-            </label>
-            <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions text"><p class="chat-empty">Your conversation is saved in this browser. Start with a question below.</p></div>
-            <form id="chat-form">
-              <div class="chat-compose"><textarea id="chat-input" maxlength="1200" placeholder="Ask a question…" aria-label="Message for pulmonary research chatbot" required></textarea><button class="personal-tool-button" id="chat-mic" type="button" aria-label="Record a question by voice">MIC</button><button class="personal-tool-button primary" id="chat-send" type="submit" disabled>SEND</button></div>
-              <div class="chat-options"><label><input id="chat-include-readings" type="checkbox"> Include my latest saved readings</label><button class="personal-tool-button" id="clear-chat" type="button">CLEAR CHAT</button></div>
-            </form>
-            <p class="chat-disclosure">Choose from 22 Indian languages and English. When an AI key is configured, chat replies are requested in your selected language; quality varies by model and language. Without a key, local reference replies are English only. MIC uses your browser’s speech recognition; it fills the message and never sends it until you press Send. Replies can be read aloud with your browser’s available voices. <a href="privacy.html">Privacy details</a>.</p>
-            <p class="personal-tool-status" id="chat-status" aria-live="polite"></p>
-          </section>
-          <section class="personal-tool research-history-tool" aria-labelledby="research-history-title">
-            <div class="personal-tool-head"><b id="research-history-title">PULMONARY RESEARCH RUN HISTORY</b><span id="research-history-count">THIS BROWSER · 0 SAVED</span></div>
-            <p class="personal-tool-note">Save aggregate results from the disease-related dataset studies separately from personal readings. These are cohort-level research metrics, not predictions for a person.</p>
-            <div class="personal-tool-actions"><button class="personal-tool-button primary" id="save-research-snapshot" type="button">SAVE LATEST STUDY RESULTS</button><button class="personal-tool-button" id="export-research-history" type="button">EXPORT JSON</button><button class="personal-tool-button" id="clear-research-history" type="button">CLEAR RESEARCH HISTORY</button></div>
-            <p class="personal-tool-status" id="research-history-status" aria-live="polite">Available dataset studies will be summarized here when saved.</p>
-            <ul class="research-track-list" id="research-history-list" aria-live="polite"></ul>
-          </section>
-        </div>
-        <p class="model-one-model-footnote">INPUT PREPARATION&nbsp; / &nbsp;A single demo reading is repeated across 16 time steps to match the supplied model interface. The API also accepts a real 16 × 8 history; the rule preview evaluates its latest row only. Neither output is a diagnosis.</p>
+          </section>        <section class="condition-showcase" aria-labelledby="condition-showcase-title"><div class="section-kicker">PULMONARY TOPICS&nbsp; / &nbsp;EDUCATIONAL OVERVIEW</div><div class="condition-showcase-head"><h2 id="condition-showcase-title">Conditions studied<br><span>in separate research tracks.</span></h2><p>These topics help explain the research area. The available readings do not diagnose any of them, and one model does not cover every condition.</p></div><div class="condition-grid">
+          <article><span>01 · COPD</span><h3>Chronic obstructive pulmonary disease</h3><p>Research track: monitoring exacerbations in people already diagnosed with COPD. A flare is a worsening episode, not a new COPD diagnosis.</p><a href="/?page=study#deep-learning" data-route-page="study">View COPD study ↗</a></article>
+          <article><span>02 · ASTHMA</span><h3>Asthma symptom worsening</h3><p>Research track: retrospective weekly reports in a small cohort of adults with asthma. It is not a validated attack detector.</p><a href="/?page=study#deep-learning" data-route-page="study">View asthma study ↗</a></article>
+          <article><span>03 · SLEEP APNEA EVENTS</span><h3>Overnight breathing-event research</h3><p>Research track: event labels recorded during sleep studies. Event detection in a study is not the same as diagnosing sleep apnea from a ring.</p><a href="/?page=study#deep-learning" data-route-page="study">View event studies ↗</a></article>
+          <article><span>04 · PNEUMONIA &amp; BRONCHITIS</span><h3>Clinical topics, not model outputs</h3><p>These are important pulmonary conditions, but the current project has no matched ring-reading dataset that can validate their detection.</p><a href="/?page=study#deep-learning" data-route-page="study">Review evidence limits ↗</a></article>
+        </div><p class="condition-disclaimer">Conditions such as bronchiectasis, pulmonary fibrosis, sarcoidosis, pulmonary hypertension, pulmonary embolism, and lung cancer are also part of the broader lung-disease landscape. They are educational topics here, not conditions inferred from ring readings. Seek professional care for persistent or concerning symptoms. Severe breathing difficulty, blue/grey lips, fainting, or sudden confusion needs urgent help.</p><details class="lung-reference-list"><summary>All lung-health references you shared <span>9 links · education sources, not datasets</span></summary><p>These pages explain lung conditions. They do not provide labeled wearable readings for training or validating this model.</p><ul><li><a href="https://my.clevelandclinic.org/health/diseases/lung-disease" target="_blank" rel="noreferrer">Cleveland Clinic · Lung disease overview</a></li><li><a href="https://medlineplus.gov/ency/article/000066.htm" target="_blank" rel="noreferrer">MedlinePlus · Lung disease</a></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)" target="_blank" rel="noreferrer">WHO · COPD fact sheet</a></li><li><a href="https://www.lung.org/lung-health-diseases/lung-disease-lookup" target="_blank" rel="noreferrer">American Lung Association · Lung disease lookup</a></li><li><a href="https://www.niehs.nih.gov/health/topics/conditions/lung-disease" target="_blank" rel="noreferrer">NIEHS · Lung disease</a></li><li><a href="https://acibademinternational.com/diseases/pulmonary-disease/" target="_blank" rel="noreferrer">Acibadem · Pulmonary disease</a></li><li><a href="https://medlineplus.gov/lungdiseases.html" target="_blank" rel="noreferrer">MedlinePlus · Lung diseases</a></li><li><a href="https://www.healthline.com/health/copd/what-are-the-4-stages-of-copd" target="_blank" rel="noreferrer">Healthline · COPD stages explainer</a></li><li><a href="https://ppahs.org/for-patients/respiratory/" target="_blank" rel="noreferrer">PPAHS · Respiratory patient resources</a></li></ul></details></section>
+        <section class="closing-note"><div><span class="section-kicker">DESIGNED AROUND THE HUMAN SIGNAL</span><h2>Wearable by nature.<br><em>Intelligent by design.</em></h2></div><a class="back-to-top" href="/?page=check">Return to check &amp; chat <span>↑</span></a></section>
       </section>
-      <div class="intelligence-note"><span>PULMONARY-ONLY SCOPE</span><p>The strongest public wearable-like pulmonary outcome located is COPD exacerbation among people already diagnosed with COPD. Its readings are sparse daily summaries, and the held-out comparison failed; there is no validated ring-based disease detector.</p></div>
-    </section>
-    <section class="study-section" id="deep-learning" aria-labelledby="study-title">
-      <div class="study-intro">
-        <div><div class="section-kicker">04&nbsp; / &nbsp;Pulmonary models, separated by evidence</div><h2 id="study-title">Use lung labels.<br><span>Respect signal limits.</span></h2></div>
-        <p>Only pulmonary outcomes belong in this project. A disease label must be paired with the same readings at the same time scale; unmatched hospital diagnoses, lung sounds, and derived symptom scores cannot fill that gap.</p>
-      </div>
-      <div class="glass-study" id="glass-study">
-        <div class="glass-study-top"><span>PLUMORING AI&nbsp; / &nbsp;PULMONARY EVIDENCE</span><span id="glass-study-active">01&nbsp; COPD FLARE FORECAST</span></div>
-        <div class="glass-shards" aria-label="Choose a pulmonary research track">
-          <button class="glass-shard active" type="button" data-study="copd">
-            <span>01&nbsp; / &nbsp;COPD EXACERBATION</span><strong>Known COPD<br>flare study</strong><i>86 people · clinical event labels</i><b>↗</b>
-          </button>
-          <button class="glass-shard" type="button" data-study="ppg">
-            <span>02&nbsp; / &nbsp;COPD + PPG</span><strong>Diagnosed COPD<br>vs controls</strong><i>4 COPD · 2 controls · 6 people</i><b>↗</b>
-          </button>
-          <button class="glass-shard" type="button" data-study="aamos">
-            <span>03&nbsp; / &nbsp;ASTHMA WORSENING</span><strong>Watch signals<br>+ weekly reports</strong><i>22 adults · MiBand3 dataset</i><b>↗</b>
-          </button>
-          <button class="glass-shard" type="button" data-study="osasud">
-            <span>04&nbsp; / &nbsp;APNEA EVENTS</span><strong>Overnight PPG<br>+ PSG labels</strong><i>30 stroke-unit patients</i><b>↗</b>
-          </button>
-          <button class="glass-shard" type="button" data-study="ring">
-            <span>05&nbsp; / &nbsp;TRUE RING DATA</span><strong>PPG<br>+ motion</strong><i id="healthring-study-count">Recovered ring cohort · no disease labels</i><b>↗</b>
-          </button>
-          <button class="glass-shard" type="button" data-study="bidmc">
-            <span>06&nbsp; / &nbsp;PPG BREATHING RATE</span><strong>Pulse<br>to breath</strong><i id="bidmc-study-count">ICU PPG · two manual breath readers</i><b>↗</b>
-          </button>
-        </div>
-        <div class="glass-study-bottom">
-          <div class="study-detail">
-            <span class="dash-overline" id="study-detail-kicker">TOLIFE V2.0 · 5-FOLD PARTICIPANT SPLIT</span>
-            <h3 id="study-detail-title">Forecast a COPD flare only in known COPD.</h3>
-            <p id="study-detail-copy">TOLIFE contains daily indices and clinically recorded moderate/severe COPD exacerbations. We tested seven-day HR/HRV, breathing, movement and SpO₂-like inputs; participant-held-out scores did not beat the no-skill reference. No model is deployed.</p>
-          </div>
-          <div class="evidence-stats">
-            <div><b id="metric-roc">0.487</b><span id="metric-roc-label">RANDOM FOREST · GROUPED ROC-AUC</span></div>
-            <div><b id="metric-logistic">0.426</b><span id="metric-logistic-label">LOGISTIC · GROUPED ROC-AUC</span></div>
-            <div><b id="metric-boosted">0.354</b><span id="metric-boosted-label">BOOSTED TREES · GROUPED ROC-AUC</span></div>
-            <div><b id="metric-ap">0.017</b><span id="metric-ap-label">BEST AVERAGE PRECISION · BASE 0.018</span></div>
-          </div>
-          <p class="ppg-metric-note" id="ppg-metric-note" hidden></p>
-        </div>
-        <div class="glass-cursor-glow" aria-hidden="true"></div>
-      </div>
-      <div class="study-foot"><span>FEASIBILITY BASELINES · NO DEEP MODEL DEPLOYED</span><span id="study-model-version">TOLIFE V2.0 · 5-FOLD GROUPED EVALUATION</span></div>
-        <p class="study-disclaimer">These are separate research tasks; none is a patient-facing diagnosis or validated ring alert. AAMOS-00 is retrospective asthma-worsening classification in adults already diagnosed with asthma. OSASUD labels apnea/hypopnea events during hospital sleep monitoring, not sleep-apnea diagnosis from this ring. COPD flare forecasts and event-window detection must not be presented as new disease diagnoses. No matched ring-reading pneumonia, bronchitis, or infection cohort was found. A separate 2026 COPD wearable study reported stronger results, but its participant data are restricted and those are the authors' results, not ours. Sources: <a href="https://zenodo.org/records/23263785" target="_blank" rel="noreferrer">TOLIFE v2.0</a> · <a href="https://journals.plos.org/digitalhealth/article?id=10.1371/journal.pdig.0001405" target="_blank" rel="noreferrer">eMEUSE-SANTÉ study</a> · <a href="https://datashare.ed.ac.uk/items/8478e384-fd1b-4a37-9555-0c6e1218e90b" target="_blank" rel="noreferrer">AAMOS-00</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9018698/" target="_blank" rel="noreferrer">OSASUD paper</a> · <a href="https://www.nature.com/articles/s41597-026-07289-x" target="_blank" rel="noreferrer">HealthRing</a> · <a href="https://physionet.org/content/bidmc/1.0.0/" target="_blank" rel="noreferrer">BIDMC PPG and respiration</a> · <a href="https://zenodo.org/records/18109876" target="_blank" rel="noreferrer">COPD PPG data</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10280226/" target="_blank" rel="noreferrer">Original 14-person PPG study</a>.</p>
-    </section>
-    <section class="closing-note"><div><span class="section-kicker">DESIGNED AROUND THE HUMAN SIGNAL</span><h2>Wearable by nature.<br><em>Intelligent by design.</em></h2></div><a class="back-to-top" href="#top">Back to the top <span>↑</span></a></section>
     <footer class="caveat"><span><strong>PlumoRing AI</strong> · concept ring + software research</span><span>Recorded public data · no live sensor · no clinical use</span><nav class="site-links" aria-label="Project information"><a href="privacy.html">Privacy</a><a href="settings.html">Settings</a></nav></footer>
   </main>
+  </div>
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    const routeNames=['check','marketing','study'];
+    function setRoute(name,{scroll=true,replace=false,hash=null}={}){
+      const route=routeNames.includes(name)?name:'check';
+      document.body.dataset.page=route;
+      document.querySelectorAll('.route-page').forEach(page=>{page.hidden=page.dataset.page!==route});
+      document.querySelectorAll('[data-page-link]').forEach(link=>{
+        const active=link.dataset.pageLink===route;
+        link.setAttribute('aria-current',active?'page':'false');
+      });
+      const url=new URL(location.href);url.searchParams.set('page',route);if(hash!==null)url.hash=hash;
+      if(!replace)history.pushState({page:route},'',url);
+      else history.replaceState({page:route},'',url);
+      if(scroll){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+      if(route==='marketing')requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+    }
+    function routeFromLocation(){
+      const url=new URL(location.href);const route=url.searchParams.get('page')||'check';
+      setRoute(route,{scroll:false,replace:true});
+      if(url.hash){requestAnimationFrame(()=>document.getElementById(decodeURIComponent(url.hash.slice(1)))?.scrollIntoView({behavior:'smooth',block:'start'}));}
+    }
+    document.querySelectorAll('[data-page-link], [data-route-page]').forEach(link=>link.addEventListener('click',event=>{
+      event.preventDefault();const target=new URL(link.href,location.href);const page=link.dataset.pageLink||link.dataset.routePage||target.searchParams.get('page');
+      setRoute(page,{scroll:!target.hash,hash:target.hash});
+      if(target.hash){requestAnimationFrame(()=>document.getElementById(decodeURIComponent(target.hash.slice(1)))?.scrollIntoView({behavior:'smooth',block:'start'}));}
+    }));
+    addEventListener('popstate',routeFromLocation);
+    routeFromLocation();
 
     const parts=[
       {id:'shell',name:'Outer shell',type:'Titanium · finish study',label:'01',color:'#c3a563',role:'A seamless jewelry-like outer housing shown in polished gold, dark ceramic-inspired or silver-and-enamel finish. This study opens the assembly only for explanation.',data:'No biological readings'},
@@ -749,13 +875,14 @@
     const scene=new THREE.Scene();
     const camera=new THREE.PerspectiveCamera(29,1,.1,60);camera.position.set(2.65,3.2,4.65);
     const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;renderer.setClearColor(0x000000,0);stage.appendChild(renderer.domElement);
-    const pmrem=new THREE.PMREMGenerator(renderer);pmrem.compileEquirectangularShader();scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.82;pmrem.dispose();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.38;renderer.setClearColor(0x000000,0);stage.appendChild(renderer.domElement);
+    const pmrem=new THREE.PMREMGenerator(renderer);pmrem.compileEquirectangularShader();scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=1.05;pmrem.dispose();
     const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.07;controls.enablePan=false;controls.enableZoom=true;controls.zoomSpeed=.72;controls.minDistance=3.2;controls.maxDistance=10;controls.target.set(0,0,0);
-    scene.add(new THREE.HemisphereLight(0xdbe7d9,0x242c26,1.55));
-    const soft=new THREE.DirectionalLight(0xffeed1,4.1);soft.position.set(-3,5,5);scene.add(soft);
-    const fill=new THREE.DirectionalLight(0xc5d1c8,1.75);fill.position.set(4,1,-4);scene.add(fill);
-    const strip=new THREE.DirectionalLight(0xffffff,2.2);strip.position.set(1,4,-1);scene.add(strip);
+    scene.add(new THREE.HemisphereLight(0xeaf2ff,0x3c4147,2.15));
+    const soft=new THREE.DirectionalLight(0xfff4e8,5.0);soft.position.set(-3,5,5);scene.add(soft);
+    const fill=new THREE.DirectionalLight(0xd9ebff,2.35);fill.position.set(4,1,-4);scene.add(fill);
+    const strip=new THREE.DirectionalLight(0xffffff,2.9);strip.position.set(1,4,-1);scene.add(strip);
+    const ringSoftbox=new THREE.PointLight(0xffe4d5,2.2,8,1.4);ringSoftbox.position.set(0,3,3.5);scene.add(ringSoftbox);
     const shadowCanvas=document.createElement('canvas');shadowCanvas.width=shadowCanvas.height=512;const shadowCtx=shadowCanvas.getContext('2d'),shadowGradient=shadowCtx.createRadialGradient(256,256,20,256,256,244);shadowGradient.addColorStop(0,'rgba(0,0,0,.48)');shadowGradient.addColorStop(.38,'rgba(0,0,0,.24)');shadowGradient.addColorStop(1,'rgba(0,0,0,0)');shadowCtx.fillStyle=shadowGradient;shadowCtx.fillRect(0,0,512,512);const shadowTexture=new THREE.CanvasTexture(shadowCanvas);const groundShadow=new THREE.Mesh(new THREE.PlaneGeometry(3.6,2.4),new THREE.MeshBasicMaterial({map:shadowTexture,transparent:true,depthWrite:false,opacity:.58}));groundShadow.rotation.x=-Math.PI/2;groundShadow.position.y=-.53;groundShadow.renderOrder=-1;scene.add(groundShadow);
     const assembly=new THREE.Group();scene.add(assembly);
     function readPreference(key,fallback){try{return localStorage.getItem(key)||fallback}catch{return fallback}}
@@ -765,7 +892,7 @@
     document.documentElement.dataset.motion=motionSetting;
     const prefersReducedMotion=motionSetting==='reduced'||(motionSetting==='system'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const storedFinish=readPreference('plumoring-finish','gold');
-    const groups=new Map();let finish=['gold','black','doomsday'].includes(storedFinish)?storedFinish:'gold',explode=0,targetExplode=0,selected=null,hovered=null,playing=false,autoRotate=!prefersReducedMotion,pointerInside=false,scrollExplodeMode=false;
+    const groups=new Map();let finish=['gold','black','doomsday','crimson','arctic','rose','athena','batman'].includes(storedFinish)?storedFinish:'gold',explode=0,targetExplode=0,selected=null,hovered=null,playing=false,autoRotate=!prefersReducedMotion,pointerInside=false,scrollExplodeMode=false;
     const rotationButton=document.querySelector('#rotation');rotationButton.setAttribute('aria-pressed',String(autoRotate));rotationButton.setAttribute('aria-label',autoRotate?'Pause automatic rotation':'Resume automatic rotation');
     const gold=new THREE.MeshPhysicalMaterial({color:0xcba75f,metalness:.95,roughness:.24,clearcoat:.82,clearcoatRoughness:.16,envMapIntensity:1.5});
     const onyx=new THREE.MeshPhysicalMaterial({color:0x171a19,metalness:.72,roughness:.26,clearcoat:.86,clearcoatRoughness:.18,envMapIntensity:1.55});
@@ -777,8 +904,27 @@
     const onyxRail=new THREE.MeshPhysicalMaterial({color:0x87908b,metalness:.96,roughness:.2,clearcoat:.7});
     const jadeInlay=new THREE.MeshPhysicalMaterial({color:0x35644d,metalness:.3,roughness:.21,clearcoat:.9,clearcoatRoughness:.13});
     const doomRuby=new THREE.MeshPhysicalMaterial({color:0x873d35,metalness:.18,roughness:.14,clearcoat:1,clearcoatRoughness:.07});
+    const crimsonRail=new THREE.MeshPhysicalMaterial({color:0xff0000,emissive:0x280000,emissiveIntensity:.12,metalness:.72,roughness:.2,clearcoat:.95,clearcoatRoughness:.1,envMapIntensity:1.5});
+    const crimsonEtch=new THREE.MeshPhysicalMaterial({color:0xff0000,emissive:0x440000,emissiveIntensity:.2,metalness:.42,roughness:.16,clearcoat:1});
+    const arcticShell=new THREE.MeshPhysicalMaterial({color:0xeaf2f5,metalness:.42,roughness:.24,clearcoat:.95,clearcoatRoughness:.12,envMapIntensity:1.5});
+    const arcticBlue=new THREE.MeshPhysicalMaterial({color:0x168ee8,emissive:0x03172b,emissiveIntensity:.1,metalness:.68,roughness:.19,clearcoat:.95,clearcoatRoughness:.1,envMapIntensity:1.4});
+    const arcticEtch=new THREE.MeshPhysicalMaterial({color:0x75caff,metalness:.55,roughness:.16,clearcoat:1});
+    const roseShell=new THREE.MeshPhysicalMaterial({color:0xd87996,metalness:.32,roughness:.22,clearcoat:1,clearcoatRoughness:.1,envMapIntensity:1.4});
+    const roseRail=new THREE.MeshPhysicalMaterial({color:0xf0a9bd,metalness:.72,roughness:.18,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.4});
+    const roseEtch=new THREE.MeshPhysicalMaterial({color:0xffc0d0,metalness:.42,roughness:.16,clearcoat:1});
+    const athenaShell=new THREE.MeshPhysicalMaterial({color:0x70408f,metalness:.38,roughness:.22,clearcoat:1,clearcoatRoughness:.09,envMapIntensity:1.5});
+    const athenaRoseGold=new THREE.MeshPhysicalMaterial({color:0xe4a477,metalness:.82,roughness:.17,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.45});
+    const athenaViolet=new THREE.MeshPhysicalMaterial({color:0xc78af0,emissive:0x160522,emissiveIntensity:.18,metalness:.38,roughness:.16,clearcoat:1});
+    const athenaGem=new THREE.MeshPhysicalMaterial({color:0x9e45d1,emissive:0x19042b,emissiveIntensity:.12,metalness:.04,roughness:.075,clearcoat:1,clearcoatRoughness:.025,flatShading:true});
+    const athenaGemLight=new THREE.MeshPhysicalMaterial({color:0xd7a7ff,emissive:0x250d3c,emissiveIntensity:.08,metalness:.03,roughness:.08,clearcoat:1,clearcoatRoughness:.02,flatShading:true});
+    const athenaGemDark=new THREE.MeshPhysicalMaterial({color:0x6d2ca1,emissive:0x10031d,emissiveIntensity:.1,metalness:.05,roughness:.07,clearcoat:1,clearcoatRoughness:.02,flatShading:true});
+    const batmanShell=new THREE.MeshPhysicalMaterial({color:0x111416,metalness:.86,roughness:.2,clearcoat:1,clearcoatRoughness:.09,envMapIntensity:1.6});
+    const batmanGold=new THREE.MeshPhysicalMaterial({color:0xf5c542,emissive:0x2a1b00,emissiveIntensity:.14,metalness:.86,roughness:.16,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.55});
+    const batmanInset=new THREE.MeshPhysicalMaterial({color:0x050607,metalness:.72,roughness:.22,clearcoat:.9});
+    const doomMarkMat=new THREE.MeshPhysicalMaterial({color:0xc7d2c9,emissive:0x17261c,emissiveIntensity:.18,metalness:.72,roughness:.2,clearcoat:1});
     const grainCanvas=document.createElement('canvas');grainCanvas.width=1024;grainCanvas.height=256;const grainCtx=grainCanvas.getContext('2d'),grainPixels=grainCtx.createImageData(1024,256);let grainSeed=31;for(let y=0;y<256;y++){grainSeed=(grainSeed*16807)%2147483647;const brushedTrack=(grainSeed%13)-6;for(let x=0;x<1024;x++){grainSeed=(grainSeed*16807)%2147483647;const i=(y*1024+x)*4,fineNoise=(grainSeed%9)-4,streak=Math.sin(x*.12+y*.035)*2,shade=235+brushedTrack+fineNoise+streak;grainPixels.data[i]=shade;grainPixels.data[i+1]=shade;grainPixels.data[i+2]=shade;grainPixels.data[i+3]=255}}grainCtx.putImageData(grainPixels,0,0);const grainMap=new THREE.CanvasTexture(grainCanvas);grainMap.wrapS=THREE.RepeatWrapping;grainMap.wrapT=THREE.ClampToEdgeWrapping;grainMap.repeat.set(2,1);grainMap.colorSpace=THREE.NoColorSpace;gold.roughnessMap=grainMap;onyx.roughnessMap=grainMap;doomsdayShell.roughnessMap=grainMap;
     const rimGold=new THREE.MeshPhysicalMaterial({color:0xf0d99e,metalness:.95,roughness:.18});
+    const goldCrystal=new THREE.MeshPhysicalMaterial({color:0xffefcf,emissive:0x463015,emissiveIntensity:.16,metalness:.025,roughness:.075,clearcoat:1,clearcoatRoughness:.025,flatShading:true,envMapIntensity:1.8});
     const ceramic=new THREE.MeshPhysicalMaterial({color:0x171b19,metalness:.12,roughness:.29,clearcoat:.72,clearcoatRoughness:.2});
     const pcb=new THREE.MeshStandardMaterial({color:0x183d31,metalness:.42,roughness:.32});
     const copper=new THREE.MeshStandardMaterial({color:0xb97e46,metalness:.88,roughness:.25});
@@ -804,17 +950,47 @@
     const shell=makeGroup('shell'),shellBody=superBand(shell,1,.165,.19,gold);
     const shellOuterTop=torus(shell,1.136,.0045,rimGold,1,.158),shellInnerTop=torus(shell,.864,.003,darkSteel,1,.158);
     const shellOuterBottom=torus(shell,1.136,.0045,rimGold,1,-.158),shellInnerBottom=torus(shell,.864,.003,darkSteel,1,-.158);
-    const goldDetails=new THREE.Group();goldDetails.userData.partId='shell';shell.add(goldDetails);torus(goldDetails,1.164,.003,goldEtch,1,0);torus(goldDetails,1.163,.002,jadeInlay,1,.045);for(const z of [-.118,.118])torus(goldDetails,1.157,.0025,rimGold,1,z);for(let i=0;i<12;i++){const mark=torus(goldDetails,1.164,.0025,goldEtch,.018,.08);mark.rotation.z=i*Math.PI/6+.09}
+    const goldDetails=new THREE.Group();goldDetails.userData.partId='shell';shell.add(goldDetails);torus(goldDetails,1.164,.003,goldEtch,1,0);torus(goldDetails,1.163,.002,jadeInlay,1,.045);for(const z of [-.118,.118])torus(goldDetails,1.157,.0025,rimGold,1,z);for(let i=0;i<12;i++){const a=i*Math.PI/6+.09,mark=torus(goldDetails,1.164,.0025,goldEtch,.018,.08);mark.rotation.z=a;const n=new THREE.Vector3(Math.cos(a),Math.sin(a),0),setting=new THREE.Mesh(new THREE.CylinderGeometry(.017,.02,.009,12),rimGold);setting.position.set(1.166*n.x,1.166*n.y,.08);setting.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),n);setting.userData.partId='shell';goldDetails.add(setting);const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(.014,0),goldCrystal);crystal.position.set(1.174*n.x,1.174*n.y,.08);crystal.rotation.set(.2+i*.17,.3-i*.11,a);crystal.userData.partId='shell';goldDetails.add(crystal)}
     const onyxDetails=new THREE.Group();onyxDetails.userData.partId='shell';onyxDetails.visible=false;shell.add(onyxDetails);torus(onyxDetails,1.164,.003,onyxRail,1,0);torus(onyxDetails,1.163,.002,jadeInlay,1,.045);for(const z of [-.118,.118])torus(onyxDetails,1.157,.003,onyxRail,1,z);for(let i=0;i<16;i++){const mark=torus(onyxDetails,1.164,.0022,onyxRail,.014,.08);mark.rotation.z=i*Math.PI/8}
     const doomDetails=new THREE.Group();doomDetails.userData.partId='shell';doomDetails.visible=false;shell.add(doomDetails);
     torus(doomDetails,1.162,.0055,doomPanel,1,0);torus(doomDetails,1.163,.0025,doomGroove,1,.052);torus(doomDetails,1.157,.004,doomPanel,1,.118);torus(doomDetails,1.157,.004,doomPanel,1,-.118);
     for(const z of [-.158,.158])torus(doomDetails,1.136,.003,doomAccent,1,z);
     for(let i=0;i<8;i++){const mark=torus(doomDetails,1.164,.003,doomAccent,.012,.08);mark.rotation.z=i*Math.PI/4}
     for(let i=0;i<8;i++){const a=i*Math.PI/4+.2,x=1.165*Math.cos(a),y=1.165*Math.sin(a),rivet=mark(new THREE.Mesh(new THREE.SphereGeometry(.008,12,8),doomAccent),'shell');rivet.position.set(x,y,0);doomDetails.add(rivet)}
+    const crimsonDetails=new THREE.Group();crimsonDetails.userData.partId='shell';crimsonDetails.visible=false;shell.add(crimsonDetails);
+    torus(crimsonDetails,1.164,.004,crimsonRail,1,0);torus(crimsonDetails,1.163,.0025,darkSteel,1,.052);
+    for(const z of [-.118,.118])torus(crimsonDetails,1.157,.004,crimsonRail,1,z);
+    for(let i=0;i<12;i++){const mark=torus(crimsonDetails,1.164,.0025,crimsonEtch,.014,.08);mark.rotation.z=i*Math.PI/6}
+    const arcticDetails=new THREE.Group();arcticDetails.userData.partId='shell';arcticDetails.visible=false;shell.add(arcticDetails);
+    torus(arcticDetails,1.164,.004,arcticBlue,1,0);torus(arcticDetails,1.163,.0025,arcticEtch,1,.052);
+    for(const z of [-.118,.118])torus(arcticDetails,1.157,.0035,arcticBlue,1,z);
+    for(let i=0;i<12;i++){const mark=torus(arcticDetails,1.164,.0025,arcticEtch,.014,.08);mark.rotation.z=i*Math.PI/6}
+    const roseDetails=new THREE.Group();roseDetails.userData.partId='shell';roseDetails.visible=false;shell.add(roseDetails);
+    torus(roseDetails,1.164,.004,roseRail,1,0);torus(roseDetails,1.163,.0025,roseEtch,1,.052);
+    for(const z of [-.118,.118])torus(roseDetails,1.157,.0035,roseRail,1,z);
+    for(let i=0;i<12;i++){const mark=torus(roseDetails,1.164,.0025,roseEtch,.014,.08);mark.rotation.z=i*Math.PI/6}
+    const athenaDetails=new THREE.Group();athenaDetails.userData.partId='shell';athenaDetails.visible=false;shell.add(athenaDetails);
+    // A continuous opaque inner skin closes the split-band gap so the prototype electronics stay concealed.
+    const athenaInnerSkin=superBand(athenaDetails,1,.146,.17,athenaShell);
+    const athenaUpperBand=superBand(athenaDetails,1,.165,.065,athenaShell);athenaUpperBand.position.z=.102;
+    const athenaLowerBand=superBand(athenaDetails,1,.165,.065,athenaShell);athenaLowerBand.position.z=-.102;
+    for(let i=0;i<8;i++){const a=i*Math.PI/4,bridge=roundedBox(athenaDetails,[.045,.025,.085],[1.162*Math.cos(a),1.162*Math.sin(a),0],athenaRoseGold,.009);bridge.rotation.z=a}
+    torus(athenaDetails,1.164,.003,athenaRoseGold,1,.015);torus(athenaDetails,1.164,.0025,athenaViolet,1,-.015);
+    for(let i=0;i<16;i++){const mark=torus(athenaDetails,1.164,.0022,athenaRoseGold,.012,.075);mark.rotation.z=i*Math.PI/8}
+    const athenaCrest=new THREE.Group();athenaCrest.userData.partId='shell';const athenaAngle=.72,athenaNormal=new THREE.Vector3(Math.cos(athenaAngle),Math.sin(athenaAngle),0),athenaTangent=new THREE.Vector3(-Math.sin(athenaAngle),Math.cos(athenaAngle),0);athenaCrest.position.set(1.17*athenaNormal.x,1.17*athenaNormal.y,0);athenaCrest.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(athenaTangent,new THREE.Vector3(0,0,1),athenaNormal));athenaDetails.add(athenaCrest);
+    roundedBox(athenaCrest,[.13,.09,.012],[0,0,0],athenaRoseGold,.025);
+    const athenaGemMesh=new THREE.Mesh(new THREE.OctahedronGeometry(.027,0),athenaGem);athenaGemMesh.position.set(0,0,.023);athenaGemMesh.rotation.set(.18,.32,.12);athenaGemMesh.userData.partId='shell';athenaCrest.add(athenaGemMesh);
+    for(const [i,a] of [0,Math.PI/2,Math.PI,Math.PI*1.5].entries()){const normal=new THREE.Vector3(Math.cos(a),Math.sin(a),0),setting=new THREE.Mesh(new THREE.CylinderGeometry(.024,.027,.012,12),athenaRoseGold);setting.position.copy(normal.clone().multiplyScalar(1.158));setting.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),normal);setting.userData.partId='shell';athenaDetails.add(setting);const stone=new THREE.Mesh(new THREE.OctahedronGeometry(.025,0),i%2?athenaGemLight:athenaGemDark);stone.position.copy(normal.clone().multiplyScalar(1.176));stone.rotation.set(.2+i*.13,.35-i*.11,a*.5);stone.userData.partId='shell';athenaDetails.add(stone)}
     const doomBadge=new THREE.Group();doomBadge.userData.partId='shell';const badgeAngle=1.05,badgeNormal=new THREE.Vector3(Math.cos(badgeAngle),Math.sin(badgeAngle),0),badgeTangent=new THREE.Vector3(-Math.sin(badgeAngle),Math.cos(badgeAngle),0);doomBadge.position.set(1.165*badgeNormal.x,1.165*badgeNormal.y,0);doomBadge.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(badgeTangent,new THREE.Vector3(0,0,1),badgeNormal));doomDetails.add(doomBadge);
-    roundedBox(doomBadge,[.12,.072,.008],[0,0,0],doomAccent,.014);roundedBox(doomBadge,[.103,.057,.003],[0,0,.005],doomGroove,.012);roundedBox(doomBadge,[.092,.047,.002],[0,0,.007],doomPanel,.01);
-    for(const x of [-.023,.023])roundedBox(doomBadge,[.018,.006,.002],[x,.007,.009],doomRuby,.003);
-    roundedBox(doomBadge,[.008,.025,.002],[0,-.006,.009],doomAccent,.002);
+    roundedBox(doomBadge,[.15,.095,.012],[0,0,0],doomAccent,.018);roundedBox(doomBadge,[.13,.075,.004],[0,0,.008],doomGroove,.014);roundedBox(doomBadge,[.116,.061,.003],[0,0,.012],doomPanel,.012);
+    const doomMaskShape=new THREE.Shape();doomMaskShape.moveTo(-.035,.027);doomMaskShape.lineTo(0,.032);doomMaskShape.lineTo(.035,.027);doomMaskShape.lineTo(.031,-.009);doomMaskShape.lineTo(.018,-.03);doomMaskShape.lineTo(0,-.035);doomMaskShape.lineTo(-.018,-.03);doomMaskShape.lineTo(-.031,-.009);doomMaskShape.closePath();const doomMask=new THREE.Mesh(new THREE.ShapeGeometry(doomMaskShape),doomMarkMat);doomMask.position.set(0,0,.016);doomMask.userData.partId='shell';doomBadge.add(doomMask);
+    for(const x of [-.017,.017])roundedBox(doomBadge,[.013,.004,.002],[x,.006,.018],doomGroove,.0015);
+    roundedBox(doomBadge,[.005,.012,.002],[0,-.012,.018],doomGroove,.001);
+    const batmanDetails=new THREE.Group();batmanDetails.userData.partId='shell';batmanDetails.visible=false;shell.add(batmanDetails);torus(batmanDetails,1.164,.004,batmanGold,1,0);torus(batmanDetails,1.163,.0025,batmanGold,1,.052);for(const z of [-.118,.118])torus(batmanDetails,1.157,.004,batmanGold,1,z);
+    for(let i=0;i<12;i++){const a=i*Math.PI/6,mark=torus(batmanDetails,1.164,.0028,batmanGold,.014,.08);mark.rotation.z=a}
+    const batBadge=new THREE.Group();batBadge.userData.partId='shell';const batAngle=.86,batNormal=new THREE.Vector3(Math.cos(batAngle),Math.sin(batAngle),0),batTangent=new THREE.Vector3(-Math.sin(batAngle),Math.cos(batAngle),0);batBadge.position.set(1.165*batNormal.x,1.165*batNormal.y,0);batBadge.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(batTangent,new THREE.Vector3(0,0,1),batNormal));batmanDetails.add(batBadge);
+    roundedBox(batBadge,[.17,.105,.012],[0,0,0],batmanGold,.024);roundedBox(batBadge,[.15,.085,.004],[0,0,.008],batmanInset,.02);
+    const batShape=new THREE.Shape();batShape.moveTo(0,.025);batShape.lineTo(-.018,.042);batShape.lineTo(-.024,.018);batShape.lineTo(-.052,.034);batShape.lineTo(-.047,.004);batShape.lineTo(-.078,-.012);batShape.lineTo(-.063,-.044);batShape.lineTo(-.032,-.031);batShape.lineTo(0,-.047);batShape.lineTo(.032,-.031);batShape.lineTo(.063,-.044);batShape.lineTo(.078,-.012);batShape.lineTo(.047,.004);batShape.lineTo(.052,.034);batShape.lineTo(.024,.018);batShape.lineTo(.018,.042);batShape.closePath();const batEmblem=new THREE.Mesh(new THREE.ShapeGeometry(batShape),batmanGold);batEmblem.position.set(0,0,.011);batEmblem.userData.partId='shell';batBadge.add(batEmblem);
     const liner=makeGroup('liner');superBand(liner,.815,.033,.122,ceramic);torus(liner,.815,.004,darkSteel,1,.105);
     const seal=makeGroup('seal');torus(seal,.858,.014,gasketMat,1,.015);
 
@@ -860,10 +1036,11 @@
       componentScene=new THREE.Scene();
       componentCamera=new THREE.PerspectiveCamera(34,1,.01,100);
       componentRenderer=new THREE.WebGLRenderer({canvas:componentCanvas,antialias:true,alpha:true,powerPreference:'low-power'});
-      componentRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.4));componentRenderer.outputColorSpace=THREE.SRGBColorSpace;componentRenderer.toneMapping=THREE.ACESFilmicToneMapping;componentRenderer.setClearColor(0x000000,0);
-      componentScene.add(new THREE.HemisphereLight(0xe6eee8,0x202720,2.1));
-      const componentKey=new THREE.DirectionalLight(0xffedcf,3.3);componentKey.position.set(-2,3,4);componentScene.add(componentKey);
-      const componentFill=new THREE.DirectionalLight(0x91bca3,1.5);componentFill.position.set(3,1,-2);componentScene.add(componentFill);
+      componentRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.4));componentRenderer.outputColorSpace=THREE.SRGBColorSpace;componentRenderer.toneMapping=THREE.ACESFilmicToneMapping;componentRenderer.toneMappingExposure=1.55;componentRenderer.setClearColor(0x000000,0);componentScene.environment=scene.environment;
+      componentScene.add(new THREE.HemisphereLight(0xf4f8ff,0x46505c,3.2));
+      const componentKey=new THREE.DirectionalLight(0xffffff,4.8);componentKey.position.set(-2,3,4);componentScene.add(componentKey);
+      const componentFill=new THREE.DirectionalLight(0x9ccfff,2.7);componentFill.position.set(3,1,-2);componentScene.add(componentFill);
+      const componentSoftbox=new THREE.PointLight(0xffffff,4,9,1.5);componentSoftbox.position.set(0,2.4,3.6);componentScene.add(componentSoftbox);
       componentControls=new OrbitControls(componentCamera,componentCanvas);componentControls.enableDamping=true;componentControls.enablePan=false;componentControls.minDistance=.18;componentControls.maxDistance=12;componentControls.target.set(0,0,0);
       new ResizeObserver(()=>{const r=componentCanvas.getBoundingClientRect();if(!r.width||!r.height)return;componentRenderer.setSize(r.width,r.height,false);componentCamera.aspect=r.width/r.height;componentCamera.updateProjectionMatrix()}).observe(componentCanvas);
     }catch(error){componentPlaceholder.textContent='3D PREVIEW UNAVAILABLE';console.warn('Isolated component viewer unavailable.',error)}
@@ -885,11 +1062,16 @@
     document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))return;if(e.key==='e'||e.key==='E'){e.preventDefault();document.querySelector('#play').click()}else if(e.key==='+'||e.key==='='){e.preventDefault();zoom(.88)}else if(e.key==='-'){e.preventDefault();zoom(1.14)}});
     rotationButton.addEventListener('click',e=>{autoRotate=!autoRotate;e.currentTarget.setAttribute('aria-pressed',String(autoRotate));e.currentTarget.setAttribute('aria-label',autoRotate?'Pause automatic rotation':'Resume automatic rotation')});
     const editions={
-      gold:{label:'GOLD / AURELIA EDITION',title:'Ring / Aurelia edition',noteTitle:'MADE TO CATCH THE LIGHT.',note:'Warm champagne gold, a deep-jade pinstripe, twin shoulder fillets and twelve fine-cut indices.',shell:gold,outer:rimGold,inner:goldEtch,details:goldDetails},
+      gold:{label:'GOLD / AURELIA EDITION',title:'Ring / Aurelia edition',noteTitle:'MADE TO CATCH THE LIGHT.',note:'Warm champagne gold, a deep-jade pinstripe, twin shoulder fillets and twelve fine-cut crystal accents, each set in a polished gold bezel.',shell:gold,outer:rimGold,inner:goldEtch,details:goldDetails},
       black:{label:'ONYX / NOCTURNE EDITION',title:'Ring / Nocturne edition',noteTitle:'DARK, PRECISE, QUIET.',note:'Satin-black ceramic, stepped titanium rails, an emerald hairline and sixteen precision cuts.',shell:onyx,outer:onyxRail,inner:darkSteel,details:onyxDetails},
-      doomsday:{label:'DOOMSDAY / LATVERIAN ARMOR',title:'Doctor Doom-inspired / Latverian armor',noteTitle:'A CROWN OF STEEL AND EMERALD.',note:'Brushed silver armor, flush forest-green enamel channels and an original mask-inspired micro crest with ruby accents.',shell:doomsdayShell,outer:doomAccent,inner:doomPanel,details:doomDetails}
+      doomsday:{label:'DOOM / LATVERIAN MASK',title:'Doctor Doom-inspired / Latverian mask',noteTitle:'A CROWN OF STEEL AND EMERALD.',note:'Brushed silver armor, flush forest-green enamel channels and an original mask-inspired micro crest with ruby accents.',shell:doomsdayShell,outer:doomAccent,inner:doomPanel,details:doomDetails},
+      crimson:{label:'RED / BLACK EDITION',title:'Ring / Red and Black edition',noteTitle:'PURE RED. SATIN BLACK.',note:'A satin-black titanium body with vivid pure-red rails, a bright red enamel channel and red precision-cut indices.',shell:onyx,outer:crimsonRail,inner:darkSteel,details:crimsonDetails},
+      arctic:{label:'MIDNIGHT BLUE / ICE WHITE',title:'Ring / Midnight Blue and Ice White',noteTitle:'COOL TONES. CLEAR SIGNAL.',note:'A clean ice-white ceramic body with deep-blue metallic rails, an arctic-blue enamel channel and crisp blue indices.',shell:arcticShell,outer:arcticBlue,inner:arcticEtch,details:arcticDetails},
+      rose:{label:'ROSE / BLUSH EDITION',title:'Ring / Rose Blush edition',noteTitle:'BOLD BLUSH. SOFT GLOW.',note:'A sculpted blush-pink ceramic body with polished rose rails and delicate enamel detailing. An optional colorway for every wearer.',shell:roseShell,outer:roseRail,inner:roseEtch,details:roseDetails},
+      batman:{label:'BATMAN / DARK KNIGHT EDITION',title:'Ring / Dark Knight edition',noteTitle:'A SHARP SILHOUETTE IN GOLD.',note:'A matte-black titanium band with precision-machined gold rails and a raised, original bat emblem set into a shield-like crest.',shell:batmanShell,outer:batmanGold,inner:batmanInset,details:batmanDetails},
+      athena:{label:'ATHENA / AMETHYST EDITION',title:'Ring / Athena Amethyst edition',noteTitle:'WISDOM, SET IN AMETHYST.',note:'A sculptural split-band silhouette with a concealed amethyst inner skin, rose-gold bridges and a faceted violet crest inspired by Athena’s wisdom and artistry.',shell:athenaShell,outer:athenaRoseGold,inner:athenaViolet,details:athenaDetails,sculptural:true}
     };
-    function setFinish(variant){const edition=editions[variant]||editions.gold;finish=variant;document.body.dataset.theme=variant;document.documentElement.dataset.theme=variant;writePreference('plumoring-finish',variant);document.querySelector('meta[name="theme-color"]').content=variant==='gold'?'#111411':variant==='black'?'#090c0d':'#0d1711';document.querySelectorAll('[data-finish]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.finish===variant)));shellBody.material=edition.shell;shellOuterTop.material=edition.outer;shellOuterBottom.material=edition.outer;shellInnerTop.material=edition.inner;shellInnerBottom.material=edition.inner;goldDetails.visible=variant==='gold';onyxDetails.visible=variant==='black';doomDetails.visible=variant==='doomsday';soft.color.setHex(variant==='gold'?0xffeed1:variant==='black'?0xe4ece8:0xdde7d9);fill.color.setHex(variant==='gold'?0xc5d1c8:variant==='black'?0xaebbb7:0x9eb7a2);strip.color.setHex(variant==='gold'?0xffffff:variant==='black'?0xd8e2df:0xdbe9de);scene.environmentIntensity=variant==='black'?.72:variant==='doomsday'?.78:.82;document.querySelector('#variant-label').textContent=edition.label;document.querySelector('#edition-title').textContent=edition.title;document.querySelector('#edition-note-title').textContent=edition.noteTitle;document.querySelector('#edition-note').textContent=edition.note}
+    function setFinish(variant){const edition=editions[variant]||editions.gold;finish=variant;document.body.dataset.theme=variant;document.documentElement.dataset.theme=variant;writePreference('plumoring-finish',variant);document.querySelector('meta[name="theme-color"]').content={gold:'#111411',black:'#090c0d',doomsday:'#0d1711',crimson:'#16090c',arctic:'#08131d',rose:'#1b1014',athena:'#17101e',batman:'#11100c'}[variant];document.querySelectorAll('[data-finish]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.finish===variant)));shellBody.material=edition.shell;shellOuterTop.material=edition.outer;shellOuterBottom.material=edition.outer;shellInnerTop.material=edition.inner;shellInnerBottom.material=edition.inner;goldDetails.visible=variant==='gold';onyxDetails.visible=variant==='black';doomDetails.visible=variant==='doomsday';crimsonDetails.visible=variant==='crimson';arcticDetails.visible=variant==='arctic';roseDetails.visible=variant==='rose';athenaDetails.visible=variant==='athena';batmanDetails.visible=variant==='batman';shellBody.material=variant==='batman'?batmanShell:edition.shell;shellBody.visible=!edition.sculptural;shellOuterTop.visible=!edition.sculptural;shellOuterBottom.visible=!edition.sculptural;shellInnerTop.visible=!edition.sculptural;shellInnerBottom.visible=!edition.sculptural;soft.color.setHex(variant==='gold'?0xffeed1:variant==='black'?0xe4ece8:variant==='crimson'?0xffdadd:variant==='arctic'?0xd9f0ff:variant==='rose'?0xffd5df:variant==='athena'?0xe5ccff:variant==='batman'?0xffdf72:0xdde7d9);fill.color.setHex(variant==='gold'?0xc5d1c8:variant==='black'?0xaebbb7:variant==='crimson'?0xb5797b:variant==='arctic'?0x9cc6e4:variant==='rose'?0xf0a9bd:variant==='athena'?0xe4a477:variant==='batman'?0xf5c542:0x9eb7a2);strip.color.setHex(variant==='gold'?0xffffff:variant==='black'?0xd8e2df:variant==='crimson'?0xffd7da:variant==='arctic'?0xe5f6ff:variant==='rose'?0xffe7ed:variant==='athena'?0xf1dfff:variant==='batman'?0xffedb0:0xdbe9de);scene.environmentIntensity=variant==='black'?.72:variant==='doomsday'?.78:variant==='crimson'?.75:variant==='arctic'?.8:variant==='rose'?.86:variant==='athena'?.9:variant==='batman'?.88:.82;document.querySelector('#variant-label').textContent=edition.label;document.querySelector('#edition-title').textContent=edition.title;document.querySelector('#edition-note-title').textContent=edition.noteTitle;document.querySelector('#edition-note').textContent=edition.note}
     document.querySelectorAll('[data-finish]').forEach(b=>b.addEventListener('click',()=>setFinish(b.dataset.finish)));
     setFinish(finish);
     function zoom(f){const d=camera.position.clone().sub(controls.target),n=THREE.MathUtils.clamp(d.length()*f,controls.minDistance,controls.maxDistance);camera.position.copy(controls.target).add(d.normalize().multiplyScalar(n))}
@@ -907,8 +1089,10 @@
     const revealTargets=[...document.querySelectorAll('.signal-card,.intelligence-intro,.dashboard-shell,.intelligence-note,.closing-note')];
     revealTargets.forEach(item=>item.classList.add('reveal'));
     if('IntersectionObserver' in window){const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});revealTargets.forEach(item=>revealObserver.observe(item))}else revealTargets.forEach(item=>item.classList.add('is-visible'));
-    if(!prefersReducedMotion)import('https://esm.sh/animejs').then(({animate:animeAnimate,stagger})=>{animeAnimate(document.querySelectorAll('.hero-copy .eyebrow,.hero-copy h1,.hero-copy .intro,.hero-copy .hero-actions,.hero-copy .factline'),{opacity:[0,1],y:[16,0],delay:stagger(75),duration:720})}).catch(()=>{});
-    function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);explode+=(targetExplode-explode)*(1-Math.exp(-5.8*dt));if(Math.abs(targetExplode-explode)<.001){explode=targetExplode;if(playing)playing=false}for(const [id,g] of groups){const raw=THREE.MathUtils.clamp((explode-layerRank[id]*.04)/layerSpan,0,1),layer=raw*raw*(3-2*raw);g.position.y=travel[id]*layer}const pulse=prefersReducedMotion ? .4 : .15+.33*(.5+.5*Math.sin(clock.elapsedTime*2.4));glassRed.emissiveIntensity=pulse;glassIR.emissiveIntensity=.08;if(autoRotate&&!pointerInside&&!selected&&explode<.04)assembly.rotation.y+=dt*.13;controls.update();renderer.render(scene,camera);if(componentActive&&componentRenderer&&componentControls){if(componentObject)componentObject.position.y=componentBaseY+(prefersReducedMotion?0:Math.sin(clock.elapsedTime*1.25)*.045);componentControls.update();componentRenderer.render(componentScene,componentCamera)}}
+    if(!prefersReducedMotion){document.querySelectorAll('.hero-copy .eyebrow,.hero-copy h1,.hero-copy .intro,.hero-copy .hero-actions,.hero-copy .factline').forEach((item,index)=>item.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'translateY(0)'}],{duration:520,delay:index*65,easing:'cubic-bezier(.2,.7,.2,1)',fill:'both'}))}
+    let stageVisible=true,lastStageDraw=0;
+    if('IntersectionObserver' in window){const stageObserver=new IntersectionObserver(entries=>{stageVisible=entries.some(entry=>entry.isIntersecting);if(stageVisible)renderer.render(scene,camera)});stageObserver.observe(stage)}
+    function animate(){requestAnimationFrame(animate);const now=performance.now(),dt=Math.min(clock.getDelta(),.05);if(!stageVisible||document.hidden)return;explode+=(targetExplode-explode)*(1-Math.exp(-5.8*dt));if(Math.abs(targetExplode-explode)<.001){targetExplode=explode;if(playing)playing=false}for(const [id,g] of groups){const raw=THREE.MathUtils.clamp((explode-layerRank[id]*.04)/layerSpan,0,1),layer=raw*raw*(3-2*raw);g.position.y=travel[id]*layer}if(autoRotate&&!prefersReducedMotion&&!pointerInside&&!selected&&explode<.04)assembly.rotation.y+=dt*.13;if(now-lastStageDraw>=33){controls.update();renderer.render(scene,camera);lastStageDraw=now;if(componentActive&&componentRenderer&&componentControls){if(componentObject)componentObject.position.y=componentBaseY+(prefersReducedMotion?0:Math.sin(clock.elapsedTime*1.25)*.045);componentControls.update();componentRenderer.render(componentScene,componentCamera)}}}
     animate();
 
     // Real Visible Human lungs and a separately animated anatomical heart.
@@ -917,30 +1101,35 @@
     const organScene=new THREE.Scene();
     const organCamera=new THREE.PerspectiveCamera(34,1,.1,40);
     organCamera.position.set(0,-.02,4.75);
-    const organRenderer=new THREE.WebGLRenderer({canvas:organCanvas,antialias:true,alpha:true,powerPreference:'high-performance'});
-    organRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
-    organRenderer.outputColorSpace=THREE.SRGBColorSpace;
-    organRenderer.toneMapping=THREE.ACESFilmicToneMapping;
-    organRenderer.toneMappingExposure=.94;
-    organRenderer.setClearColor(0x000000,0);
-    organRenderer.shadowMap.enabled=true;
-    organRenderer.shadowMap.type=THREE.PCFSoftShadowMap;
+    let organRenderer=null;
+    function initializeOrganRenderer(){
+      if(organRenderer)return;
+      organRenderer=new THREE.WebGLRenderer({canvas:organCanvas,antialias:true,alpha:true,powerPreference:'low-power'});
+      organRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.15));
+      organRenderer.outputColorSpace=THREE.SRGBColorSpace;
+      organRenderer.toneMapping=THREE.ACESFilmicToneMapping;
+      organRenderer.toneMappingExposure=1.22;
+      organRenderer.setClearColor(0x000000,0);
+      organRenderer.shadowMap.enabled=false;
+      const environment=new THREE.PMREMGenerator(organRenderer);
+      organScene.environment=environment.fromScene(new RoomEnvironment(),.04).texture;
+      environment.dispose();
+      const rect=organCanvas.getBoundingClientRect();
+      if(rect.width&&rect.height){organRenderer.setSize(rect.width,rect.height,false);organCamera.aspect=rect.width/rect.height;organCamera.updateProjectionMatrix()}
+    }
 
-    const organEnvironment=new THREE.PMREMGenerator(organRenderer);
-    organScene.environment=organEnvironment.fromScene(new RoomEnvironment(),.04).texture;
-    organEnvironment.dispose();
-
-    organScene.add(new THREE.HemisphereLight(0xf2e7e2,0x36242a,1.28));
-    const organKey=new THREE.DirectionalLight(0xffe1d7,2.45);
+    organScene.add(new THREE.HemisphereLight(0xf8eff2,0x46343b,1.8));
+    const organKey=new THREE.DirectionalLight(0xfff0eb,3.2);
     organKey.position.set(-2.7,3.4,4.2);
     organKey.castShadow=true;
     organScene.add(organKey);
-    const organFill=new THREE.DirectionalLight(0x9bc7d2,1.25);
+    const organFill=new THREE.DirectionalLight(0xb9e3ee,1.8);
     organFill.position.set(3.3,.8,2.7);
     organScene.add(organFill);
-    const organRim=new THREE.DirectionalLight(0xc97884,1.55);
+    const organRim=new THREE.DirectionalLight(0xe09aa7,2.15);
     organRim.position.set(-1.4,-2.5,-2.5);
     organScene.add(organRim);
+    const organFrontFill=new THREE.PointLight(0xffdfe5,1.4,7,1.6);organFrontFill.position.set(0,1.2,3.3);organScene.add(organFrontFill);
 
     const organControls=new OrbitControls(organCamera,organCanvas);
     organControls.enableDamping=true;
@@ -1007,6 +1196,7 @@
       else if(heartLoaded)organStatus.textContent='HEART READY · LUNGS LOADING';
       else if(lungsFailed||heartFailed)organStatus.textContent='ANATOMY PREVIEW · 3D ASSET UNAVAILABLE';
       else if(organModelsRequested)organStatus.textContent='LOADING 3D ANATOMY';
+      else organStatus.textContent='3D ANATOMY LOADS ON APPROACH';
     }
 
     function organAssetUrl(filename){
@@ -1018,15 +1208,15 @@
       if(organModelsRequested)return;
       organModelsRequested=true;
       updateOrganStatus();
+      try{initializeOrganRenderer()}catch(error){lungsFailed=true;heartFailed=true;updateOrganStatus();console.error('3D anatomy renderer could not start.',error);return}
       organLoader.load(organAssetUrl('visible-human-lungs.glb'),gltf=>{
         const lungModel=gltf.scene;
         lungModel.rotation.set(0,0,0);
         lungModel.traverse(node=>{
           if(!node.isMesh)return;
           node.material=lungMaterial;
-          node.castShadow=true;
-          node.receiveShadow=true;
-          node.geometry.computeBoundingBox();
+          node.castShadow=false;
+          node.receiveShadow=false;
         });
         centerAndScaleModel(lungModel,2.55);
         lungsGroup.add(lungModel);
@@ -1043,8 +1233,8 @@
         heartModel.rotation.set(-.06,.1,-.11);
         heartModel.traverse(node=>{
           if(!node.isMesh)return;
-          node.castShadow=true;
-          node.receiveShadow=true;
+          node.castShadow=false;
+          node.receiveShadow=false;
           const materials=Array.isArray(node.material)?node.material:[node.material];
           materials.forEach(material=>{
             if('roughness' in material)material.roughness=Math.max(.34,material.roughness||0);
@@ -1099,7 +1289,8 @@
     const fetchHealthRingReport=()=>fetchResearchReport('/api/pulmonary/healthring-vitals-metrics','healthring_ring_vitals_metrics.json');
     const fetchBidmcReport=()=>fetchResearchReport('/api/pulmonary/bidmc-rr-metrics','bidmc_ppg_respiratory_rate_metrics.json');
     const fetchTolifeAssociationReport=()=>fetchResearchReport('/api/pulmonary/tolife-associations','tolife_clinical_associations.json');
-    let pulmonaryReport=null,copdPpgReport=null,aamosReport=null,osasudReport=null,tolifeTrendReport=null,healthringReport=null,bidmcReport=null,tolifeAssociationReport=null,activeStudy='copd';
+    const fetchSepsisReport=()=>fetchResearchReport('/models/physionet_sepsis_icu_baseline_metrics.json','physionet_sepsis_icu_baseline_metrics.json');
+    let pulmonaryReport=null,copdPpgReport=null,aamosReport=null,osasudReport=null,tolifeTrendReport=null,healthringReport=null,bidmcReport=null,tolifeAssociationReport=null,sepsisReport=null,activeStudy='copd';
     const trackDetails={
       copd:{active:'01 · COPD FLARE FORECAST',kicker:'TOLIFE V2.0 · PARTICIPANT-HELD-OUT',title:'Forecast a COPD flare only in known COPD.',copy:'TOLIFE contains daily indices and clinically recorded moderate/severe COPD exacerbations. Supervised models using seven-day HR/HRV, breathing, movement and SpO₂-like inputs failed the no-skill gate. A separate 14-day personalized-change baseline also failed on a smaller sparse-data subset. No model is deployed.'},
       ppg:{active:'02 · COPD + PPG',kicker:'ZENODO PPG · 6 PEOPLE · LEAVE-ONE-PERSON-OUT',title:'A disease-labeled PPG feasibility run.',copy:'This public set has four COPD-labeled people and two controls. We compared regularized logistic regression, an RBF support-vector machine, and Extra Trees while holding out one whole person per fold. All three methods scored 0.000 participant-level ROC-AUC; logistic average precision was 0.525 versus a 0.667 prevalence baseline. The cohort is far too small for a dependable detector, and the data are not from this ring.'},
@@ -1108,14 +1299,43 @@
       ring:{active:'05 · TRUE RING DATA',kicker:'HEALTHRING · RING VITAL ESTIMATION · PARTIAL RECOVERY',title:'Real ring signals estimate physiology, not disease here.',copy:'HealthRing pairs finger-worn red/infrared PPG and motion with reference vitals. Its cohort has no pulmonary diagnosis labels. A participant-held-out analysis is available for respiratory-rate and oxygen-saturation estimation; the downloaded archive is only partially recoverable.'},
       bidmc:{active:'06 · PPG BREATHING RATE',kicker:'BIDMC · PPG ONLY · TWO MANUAL BREATH READERS',title:'Estimate breathing rate from pulse-wave changes.',copy:'The BIDMC ICU dataset provides pulse-oximeter PPG with two independent manual breath annotations. Models use only PPG, hold out whole recordings, and never use the impedance respiration waveform as an input. A separate untouched HealthRing cohort checks cross-device transfer; neither study detects pulmonary disease.'}
     };
+    Object.assign(trackDetails,{
+      apneaSim:{active:'07 · SIMULATED APNEA',kicker:'PHYSIONET · 20 HEALTHY VOLUNTEERS · CONTROLLED EVENTS',title:'Controlled breath-hold signal study—not sleep-apnea diagnosis.',copy:'This open 2026 dataset pairs neck-worn pulse-oximeter PPG with airway pressure during short, supervised breath holds in healthy adults. It can help study how pulse and oxygen waveforms respond to simulated breathing interruptions. It contains no diagnosed sleep-apnea patients, so it cannot train or validate an OSA diagnosis model.',evidence:'No PlumoRing score is shown: this dataset has not been evaluated in our app. Its small healthy-volunteer simulation is suited to a separate controlled event-response benchmark, not a disease detector.',version:'PUBLIC DATASET · SEPARATE EVENT BENCHMARK'},
+      apneaEcg:{active:'08 · APNEA-ECG',kicker:'PHYSIONET · ECG · MINUTE-LEVEL APNEA ANNOTATIONS',title:'A larger sleep-event reference with a different sensor.',copy:'Apnea-ECG contains 70 overnight single-lead ECG records. Human-reviewed minute labels are available for the 35-record learning set; labels for the 35-record test set are withheld. Only eight records include additional respiratory and oxygen channels. ECG is not ring PPG, and its apnea-event labels are not a general pulmonary diagnosis.',evidence:'No PlumoRing model score is shown. The source archive is present locally, but this app has not evaluated it. ECG-derived heart timing can inform an adjacent event study; it does not validate ring PPG or establish disease detection.',version:'LOCAL SOURCE · NOT EVALUATED IN THIS APP'},
+      emeuse:{active:'09 · EXTERNAL COPD STUDY',kicker:'eMEUSE-SANTÉ · 220 PEOPLE · SIX-MONTH WEARABLE STUDY',title:'Strong external COPD-flare evidence; patient data are restricted.',copy:'The published study followed 220 people already diagnosed with COPD for six months using a medical wristband that measured heart rate, breathing rate and SpO₂. The researchers reported 42 physician-validated exacerbations. Their published BVS³ result is an external study result—not a PlumoRing result—and the underlying patient-level data are not available in this project.',evidence:'External authors reported AUC 0.88 for moderate/severe exacerbations, 74% sensitivity at 85% specificity, and an average 4.4-day lead. These are not our model scores. Participant data require approved research access and are not included here.',version:'PUBLISHED EXTERNAL RESULT · DATA RESTRICTED'},
+      eicu:{active:'10 · LARGE ICU DATASET CANDIDATE',kicker:'PHYSIONET eICU-CRD · CREDENTIALED ACCESS',title:'A larger ICU cohort to pursue after access is approved.',copy:'eICU-CRD includes more than 200,000 ICU encounters with charted clinical measurements and diagnosis information. It is a promising future source for a clearly defined ICU study, but it is not downloaded or used by the model shown here.',evidence:'The current ICU sepsis experiment uses the separate public PhysioNet 2019 Challenge cohort. eICU access requires PhysioNet credentials, CITI training and a data-use agreement. Neither source contains measurements from this proposed ring, and neither validates consumer ring readings or daily activity interpretation.',version:'FUTURE DATASET CANDIDATE · NOT DOWNLOADED'}
+      ,sepsis:{active:'11 · ICU SEPSIS EARLY-WARNING MODEL',kicker:'PHYSIONET 2019 · PATIENT-HELD-OUT RESEARCH BASELINE',title:'A first disease-labeled ICU model: sepsis early warning.',copy:'A baseline was trained on the public PhysioNet 2019 challenge cohort. It uses ICU charted vitals, labs and demographics to estimate the dataset’s SepsisLabel during its six-hour early-warning interval. This is an ICU research experiment; it does not consume ring readings and cannot diagnose sepsis.',evidence:'Model status and held-out metrics load from the local training report. The dataset’s challenge label indicates the six-hour early-warning interval before clinician-defined sepsis onset. This retrospective baseline is not calibrated or cleared for patient care.',version:'PHYSIONET 2019 · PATIENT-HELD-OUT · NOT RING DATA'}
+    });
+    const studyContext={
+      copd:{dataset:'86 people already diagnosed with COPD, daily monitoring indices and a clinical moderate/severe exacerbation register.',signals:'Heart-rate/variability, breathing-rate indices, movement and limited spot SpO₂ estimates from several non-ring devices.',target:'Forecast a recorded moderate/severe COPD exacerbation within seven days for someone with known COPD.',fit:'Useful for flare-monitoring research; our participant-held-out baselines did not beat the no-skill reference. Not a new-disease diagnosis or ring validation.',source:'Open TOLIFE dataset ↗',url:'https://zenodo.org/records/23263785'},
+      ppg:{dataset:'Six people: four labeled with COPD and two controls, in six PPG recording-duration variants.',signals:'Short PPG waveform segments; no evidence that the sensor placement matches a finger ring.',target:'COPD-versus-control feasibility classification, holding out one whole person at a time.',fit:'Direct pulmonary labels but far too few independent people. All tested models failed the no-skill gate; no detector is deployed.',source:'Open COPD PPG dataset ↗',url:'https://zenodo.org/records/18109876'},
+      aamos:{dataset:'22 adults with asthma; only 20 have usable MiBand3 watch data, paired with weekly questionnaires.',signals:'Watch heart-rate and activity summaries, not raw ring PPG or a wheeze recording.',target:'Retrospective report of increased systemic-steroid use during the past week—not a future attack or new asthma diagnosis.',fit:'A separate asthma-worsening task. It did not meet the pre-set sensitivity gate; no model is deployed.',source:'Open AAMOS-00 dataset ↗',url:'https://datashare.ed.ac.uk/items/8478e384-fd1b-4a37-9555-0c6e1218e90b'},
+      osasud:{dataset:'30 hospitalized stroke-unit patients with overnight sleep-study recordings.',signals:'One-second finger PPG with derived oxygen/perfusion features and polysomnography event annotations.',target:'Mark apnea/hypopnea event windows during a hospital recording; not diagnose sleep-apnea syndrome.',fit:'Useful for exploratory PPG event research. Hospital finger sensors and patient cohort differ from a ring and the results are optimistic after model selection.',source:'OSASUD dataset ↗',url:'https://springernature.figshare.com/articles/dataset/Main_dataset_file/19214289'},
+      ring:{dataset:'HealthRing reports 54 adult volunteers; our recovered archive currently contains a partial subset.',signals:'Actual finger-ring red/infrared PPG and 3-axis motion paired with reference heart rate, breathing rate, SpO₂ and blood pressure.',target:'Estimate reference vital signs from ring signals; the dataset has no pulmonary diagnosis or exacerbation labels.',fit:'The closest hardware match for checking ring signal quality and vital estimation, but it cannot teach a disease classifier.',source:'HealthRing study and data ↗',url:'https://www.nature.com/articles/s41597-026-07289-x'},
+      bidmc:{dataset:'53 short ICU recordings from people receiving hospital care.',signals:'Pulse-oximeter PPG; two independent manual readers provide reference breathing-rate annotations.',target:'Estimate breathing rate from PPG while holding out whole recordings.',fit:'A separate vital-estimation benchmark, not a pulmonary disease dataset. A hospital finger sensor does not prove ring accuracy.',source:'BIDMC PPG dataset ↗',url:'https://physionet.org/content/bidmc/1.0.0/'},
+      apneaSim:{dataset:'20 healthy volunteers completed eight supervised 60-second trials with normal breathing and 10- or 20-second breath holds.',signals:'Neck-worn reflectance PPG/pulse oximetry plus airway pressure; not a finger ring.',target:'Study signal response to simulated breathing interruptions; there are no diagnosed OSA cases.',fit:'Open controlled-event data for a separate signal benchmark only. It must not be shown as sleep-apnea diagnosis or patient evidence.',source:'Open PhysioNet dataset ↗',url:'https://physionet.org/content/respiratory-oximetry-apnoea/1.0.0/'},
+      apneaEcg:{dataset:'70 overnight single-lead ECG records; minute-level apnea labels are available for 35 learning records.',signals:'ECG at 100 Hz; eight learning records also include respiratory effort, airflow and SpO₂.',target:'Minute-by-minute apnea-event classification in the labeled set; test-set labels are withheld.',fit:'Public event reference, but ECG is not PPG and the labels cover sleep events rather than broad pulmonary disease. No local evaluation is currently reported.',source:'Open Apnea-ECG dataset ↗',url:'https://physionet.org/content/apnea-ecg/1.0.0/'},
+      emeuse:{dataset:'220 people already diagnosed with COPD monitored for six months; 42 physician-validated exacerbations were recorded.',signals:'Continuous heart rate, breathing rate and SpO₂ from a medical wristband, not this ring.',target:'Forecast exacerbations in known COPD, with clinical event confirmation.',fit:'Strong external method reference. Published scores belong to the study authors; patient-level records are restricted and not used to train PlumoRing.',source:'eMEUSE-SANTÉ study ↗',url:'https://journals.plos.org/digitalhealth/article?id=10.1371/journal.pdig.0001405'},
+      eicu:{dataset:'More than 200,000 ICU unit encounters from over 139,000 people across 335 hospitals; a larger future cohort candidate, not downloaded or used in the current model.',signals:'Hospital-charted heart rate, respiratory rate and oxygen saturation; no ring PPG or wearable activity/rest labels.',target:'Potential future ICU research question: relate pre-outcome charted measurements to a predefined clinical label with patient- and ideally hospital-held-out evaluation.',fit:'The current sepsis baseline uses a separate public PhysioNet challenge dataset. eICU access requires credentials, CITI training and a data-use agreement. Neither dataset is ring data, so neither validates consumer ring accuracy.',source:'PhysioNet · eICU-CRD ↗',url:'https://physionet.org/content/eicu-crd/2.0/'},
+      sepsis:{dataset:'PhysioNet/CinC Challenge 2019 training data: 40,336 ICU patient files split across two contributing hospital systems, approximately 1.55 million hourly rows in this local copy.',signals:'Hospital-charted vital signs, laboratory measurements and demographics. Several inputs (for example lactate, creatinine and blood counts) are not measurable by a consumer ring.',target:'Estimate the dataset’s six-hour early-warning SepsisLabel from current and past ICU chart information.',fit:'This is the first locally trainable disease-labeled ICU experiment. A patient-held-out score is still internal retrospective evidence, not external validation. ICU data are a proxy for exploring clinical signals only and cannot validate a ring or everyday rest/activity interpretation.',source:'PhysioNet Challenge 2019 ↗',url:'https://physionet.org/content/challenge-2019/1.0.0/'}
+    };
+    document.querySelectorAll('[data-study]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.study===activeStudy)));
     document.querySelectorAll('[data-study]').forEach(button=>button.addEventListener('click',()=>{
       const track=trackDetails[button.dataset.study];if(!track)return;
       activeStudy=button.dataset.study;
-      document.querySelectorAll('[data-study]').forEach(item=>item.classList.toggle('active',item===button));
+      document.querySelectorAll('[data-study]').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active))});
       document.querySelector('#glass-study-active').textContent=track.active;
       document.querySelector('#study-detail-kicker').textContent=track.kicker;
       document.querySelector('#study-detail-title').textContent=track.title;
       document.querySelector('#study-detail-copy').textContent=track.copy;
+      const context=studyContext[activeStudy];
+      if(context){
+        document.querySelector('#study-fact-dataset').textContent=context.dataset;
+        document.querySelector('#study-fact-signals').textContent=context.signals;
+        document.querySelector('#study-fact-target').textContent=context.target;
+        document.querySelector('#study-fact-fit').textContent=context.fit;
+        const source=document.querySelector('#study-source');source.href=context.url;source.textContent=context.source;
+      }
       renderStudyMetrics();
     }));
     const glassStudy=document.querySelector('#glass-study');
@@ -1126,6 +1346,11 @@
       const stats=document.querySelector('.evidence-stats'),note=document.querySelector('#ppg-metric-note');
       const values=[document.querySelector('#metric-roc'),document.querySelector('#metric-logistic'),document.querySelector('#metric-boosted'),document.querySelector('#metric-ap')];
       const labels=[document.querySelector('#metric-roc-label'),document.querySelector('#metric-logistic-label'),document.querySelector('#metric-boosted-label'),document.querySelector('#metric-ap-label')];
+      if(['apneaSim','apneaEcg','emeuse','eicu'].includes(activeStudy)){
+        stats.hidden=true;note.hidden=false;note.textContent=trackDetails[activeStudy].evidence;
+        document.querySelector('#study-model-version').textContent=trackDetails[activeStudy].version;
+        return;
+      }
       note.hidden=false;
       stats.hidden=false;
       if(activeStudy==='ppg'){
@@ -1171,6 +1396,15 @@
         labels[0].textContent='NESTED MODEL SELECTION · ROC-AUC';labels[1].textContent='NESTED · AVG PRECISION';labels[2].textContent='NO-SKILL AVG PRECISION';labels[3].textContent='SENSITIVITY · ~90% SPECIFICITY';
         note.textContent=aamosReport?`${counts.eligible_labeled_weeks_with_at_least_3_watch_days} labeled weeks, ${counts.eligible_participants} participants and ${counts.participants_with_positive_weeks} with positive weeks. ${counts.watch_week_window}. The label is past-week steroid use above usual; thresholded sensitivity is too low for use. This is not an asthma diagnosis or an attack forecast.`:'AAMOS-00 results are not loaded. Run the documented participant-held-out evaluation.';
         document.querySelector('#study-model-version').textContent='AAMOS-00 · SMARTWATCH · PAST-WEEK ASTHMA WORSENING';
+      }else if(activeStudy==='sepsis'){
+        const report=sepsisReport||{};
+        values[0].textContent=metricText(report.test_roc_auc);
+        values[1].textContent=metricText(report.test_average_precision);
+        values[2].textContent=metricText(report.test_positive_prevalence);
+        values[3].textContent=metricText(report.test_brier_score_uncalibrated);
+        labels[0].textContent='HELD-OUT · ROC-AUC';labels[1].textContent='HELD-OUT · AVG PRECISION';labels[2].textContent='HELD-OUT POSITIVE PREVALENCE';labels[3].textContent='BRIER · BASE '+metricText(report.no_skill_brier_reference);
+        note.textContent=report.test_roc_auc===undefined?'The model report is not available. Place the PhysioNet 2019 challenge files in the ignored data/ folder and run scripts/train_physionet_sepsis_baseline.py.':`${Number(report.train_patients||0).toLocaleString()} training and ${Number(report.test_patients||0).toLocaleString()} held-out patients; ${Number(report.train_hourly_rows||0).toLocaleString()} training and ${Number(report.test_hourly_rows||0).toLocaleString()} held-out hourly rows. Average precision is ${metricText(report.test_average_precision)} versus ${metricText(report.no_skill_average_precision)} prevalence baseline. The uncalibrated Brier score is ${metricText(report.test_brier_score_uncalibrated)} versus ${metricText(report.no_skill_brier_reference)} for a constant-prevalence reference. This is an internal patient split, not a hospital-held-out test. The challenge labels a six-hour early-warning interval; later positive rows are excluded here. This exploratory report is not calibrated, a diagnosis, or ring evidence.`;
+        document.querySelector('#study-model-version').textContent=report.model_id?`PHYSIONET 2019 · ${report.split}`:'PHYSIONET 2019 · REPORT NOT AVAILABLE';
       }else if(activeStudy==='osasud'){
         const strict=osasudReport?.feature_set_results?.strict_ppg_only?.models||{};
         const candidate=Object.entries(strict).sort((a,b)=>(b[1]?.metrics?.average_precision_equal_participant_weight||0)-(a[1]?.metrics?.average_precision_equal_participant_weight||0))[0];
@@ -1207,7 +1441,7 @@
       }
     }
     async function loadPulmonaryMetrics(){
-      const [primary,ppg,aamos,osasud,trend,healthring,bidmc,tolifeAssoc]=await Promise.allSettled([fetchPulmonaryReport(),fetchCopdPpgReport(),fetchAamosReport(),fetchOsasudReport(),fetchTolifeTrendReport(),fetchHealthRingReport(),fetchBidmcReport(),fetchTolifeAssociationReport()]);
+      const [primary,ppg,aamos,osasud,trend,healthring,bidmc,tolifeAssoc,sepsis]=await Promise.allSettled([fetchPulmonaryReport(),fetchCopdPpgReport(),fetchAamosReport(),fetchOsasudReport(),fetchTolifeTrendReport(),fetchHealthRingReport(),fetchBidmcReport(),fetchTolifeAssociationReport(),fetchSepsisReport()]);
       if(primary.status==='fulfilled'){
         const report=pulmonaryReport=primary.value,counts=report.counts||{},models=report.models||{};
         const order=['logistic_regression','hist_gradient_boosting','random_forest'];
@@ -1248,6 +1482,7 @@
         document.querySelector('#bidmc-study-count').textContent=`${Number(counts.participants||0)} ICU records · PPG + manual breaths`;
       }
       if(tolifeAssoc.status==='fulfilled')tolifeAssociationReport=tolifeAssoc.value;
+      if(sepsis.status==='fulfilled')sepsisReport=sepsis.value;
       renderStudyMetrics();
     }
     function setHeartRate(value){
@@ -1260,12 +1495,56 @@
       breathReadout.innerHTML=breathsPerMinute+' <small>/ MIN</small>';
       organViewport.style.setProperty('--breath-cycle',(60/breathsPerMinute).toFixed(3)+'s');
     }
+    const heartRateControl=document.querySelector('#heart-rate-control');
+    const breathRateControl=document.querySelector('#breath-rate-control');
+    const rateDemoNote=document.querySelector('#rate-demo-note');
+    function explainIllustrativeRates(){
+      const hr=Number(heartRateControl.value),rr=Number(breathRateControl.value);
+      document.querySelector('#heart-rate-control-value').textContent=hr+' bpm';
+      document.querySelector('#breath-rate-control-value').textContent=rr+' / min';
+      const notes=[];
+      if(hr>100)notes.push(`The illustrative pulse (${hr} bpm) is above a common adult resting reference. Exercise, stress, fever, pain, infection, dehydration and some medicines can raise a real pulse; the animation cannot tell which cause applies.`);
+      else if(hr<60)notes.push(`The illustrative pulse (${hr} bpm) is below a common adult resting reference; a low rate can be normal for some people, including trained athletes, or relate to medicines or health conditions.`);
+      if(rr>20)notes.push(`The illustrative breathing speed (${rr}/min) is above a common adult resting reference. Recent activity, anxiety, fever and respiratory or other health conditions can affect breathing rate.`);
+      else if(rr<12)notes.push(`The illustrative breathing speed (${rr}/min) is below a common adult resting reference; sleep, medicines and individual health factors can affect a real rate.`);
+      rateDemoNote.textContent=notes.length?notes.join(' '):`At ${hr} bpm and ${rr} breaths/min, both animation settings are within common adult resting reference examples. These are demo values, not measurements or proof of health.`;
+      rateDemoNote.textContent+=' A ring concept could help show repeated pulse and motion trends over time; it cannot identify the cause or diagnose lung disease.';
+    }
+    heartRateControl.addEventListener('input',()=>{setHeartRate(heartRateControl.value);explainIllustrativeRates()});
+    breathRateControl.addEventListener('input',()=>{setBreathRate(breathRateControl.value);explainIllustrativeRates()});
+    setHeartRate(heartRateControl.value);setBreathRate(breathRateControl.value);explainIllustrativeRates();
 
     const modelOneSensorIds=['model-one-hr','model-one-spo2','model-one-rr','model-one-wheeze','model-one-temp','model-one-imu','model-one-eda','model-one-pm25'];
     const modelOneUnits=['bpm','%','br/min','/ 10','°C','g','index','µg/m³'];
     const modelOneOutputIds=['model-one-hr-value','model-one-spo2-value','model-one-rr-value','model-one-wheeze-value','model-one-temp-value','model-one-imu-value','model-one-eda-value','model-one-pm25-value'];
     const modelOneStatus=document.querySelector('#model-one-model-runtime');
     const modelOneButton=document.querySelector('#model-one-model-run');
+    const activityContext=document.querySelector('#activity-context');
+    const activityContextNote=document.querySelector('#activity-context-note');
+    const possibleCausesContext=document.querySelector('#possible-causes-context');
+    let latestModelOneResult=null;
+    try{activityContext.value=localStorage.getItem('plumoring-activity-context-v1')||'unknown'}catch{}
+    activityContext.addEventListener('change',()=>{try{localStorage.setItem('plumoring-activity-context-v1',activityContext.value)}catch{};if(latestModelOneResult)updateActivityContextNote(latestModelOneResult.top_class_label,latestModelOneResult.rule_hypothesis);else activityContextNote.textContent='Context helps explain a result, but does not change its score. An activity-like label is not proof that you exercised and does not rule out a health concern.'});
+    function updateActivityContextNote(label,hypothesis){
+      const activityLabel=/activity|exercise/i.test(label||'');
+      const context=activityContext.value;
+      const hr=Number(document.querySelector('#model-one-hr').value),rr=Number(document.querySelector('#model-one-rr').value),imu=Math.abs(Number(document.querySelector('#model-one-imu').value));
+      const aboveRest=hr>100||rr>20;
+      const contextName=activityContext.options[activityContext.selectedIndex]?.text||'unknown';
+      const withheld=/withheld/i.test(hypothesis?.label||'')||/withheld/i.test(hypothesis?.detail||'');
+      const recentRestChecks=readingHistory.filter(record=>record?.activity_context==='rest'&&record?.readings&&typeof record.readings==='object').slice(0,5);
+      const repeatedHigh=recentRestChecks.filter(record=>Number(record.readings.hr)>100||Number(record.readings.rr)>20).length;
+      if(aboveRest)possibleCausesContext.textContent=`Your entered snapshot is HR ${hr} bpm and breathing ${rr}/min. If measured while resting, these are above common adult resting reference examples (60–100 bpm and 12–20 breaths/min). If measured during or soon after activity, effort and recovery can raise them. This comparison is context, not a diagnosis.`;
+      else possibleCausesContext.textContent='These values do not identify a disease. If symptoms are present or readings change from your usual pattern, discuss them with a clinician; normal-looking single readings do not rule out illness.';
+      if(context==='rest'&&aboveRest&&recentRestChecks.length>=2&&repeatedHigh>=2)possibleCausesContext.textContent+=` In this browser, ${repeatedHigh} of your last ${recentRestChecks.length} saved checks marked “resting” were above at least one of those adult reference examples. Repetition is a reason to verify the readings and discuss persistent results with a clinician; it cannot identify a cause. Similar readings can occur with asthma or COPD symptoms, pneumonia or another infection, and non-lung causes such as fever, anemia, dehydration, medicines, or heart-rhythm problems.`;
+      if(withheld)activityContextNote.textContent='The rules preview withheld a pulmonary pattern because the motion reading is high. “Withheld” means this snapshot is hard to interpret; it is not an all-clear and does not rule out a health issue. The network’s activity-like label also does not prove you were exercising.';
+      else if(activityLabel&&context==='rest')activityContextNote.textContent=`You selected ${contextName}, but the network ranked an activity-like pattern (motion ${imu.toFixed(2)} g). That does not match the activity you reported. If this mismatch and elevated readings keep appearing across checks, it deserves follow-up: asthma/COPD symptoms, pneumonia or another infection, and non-lung causes can produce overlapping signs. The model cannot distinguish these or diagnose a disease.`;
+      else if(activityLabel&&context==='sleep')activityContextNote.textContent='The network ranked an activity-like pattern even though you selected sleep. This model is not validated for sleep and cannot explain the mismatch. It does not rule out a concern or identify a disease.';
+      else if(activityLabel&&(context==='exercise'||context==='light'))activityContextNote.textContent=`The activity-like label matches the ${contextName.toLowerCase()} context you entered, but does not establish that the response is normal. If elevated readings do not settle during recovery, or you have symptoms, seek clinical advice. The model cannot identify a disease.`;
+      else if(activityLabel)activityContextNote.textContent='The network ranked an activity-like pattern, but you did not report exercise. The label is not evidence that you were active, does not explain elevated readings at rest, and is not an all-clear. The model cannot diagnose a cause.';
+      else if(aboveRest&&(context==='rest'||context==='sleep'))activityContextNote.textContent=`The top class (“${label||'no class'}”) does not explain the entered HR ${hr} bpm / breathing rate ${rr}/min while you reported ${contextName.toLowerCase()}; at least one is above a common adult resting reference example. If this pattern repeats after quiet rest, verify it and discuss it with a clinician. Similar readings may occur with asthma/COPD symptoms, pneumonia or another infection, or non-lung causes such as fever, anemia, medicines, dehydration, or heart-rhythm problems. The model cannot tell which applies or diagnose disease.`;
+      else activityContextNote.textContent=`The network ranked “${label||'no class'}” with context “${contextName}”. This experimental model cannot determine whether a reading reflects normal variation, a sensor issue, activity, or illness. Its class is not a diagnosis or an all-clear.`;
+    }
     async function readModelOneJson(response){
       try{return await response.json()}catch{
         const type=response.headers.get('content-type')||'';
@@ -1281,6 +1560,9 @@
       const shown=index===4?`${value>=0?'+':''}${value.toFixed(2)}`:index===3||index===5||index===6?value.toFixed(2).replace(/0+$/,'').replace(/\.$/,''):String(value);
       output.textContent='';output.append(document.createTextNode(shown+' '));
       const unit=document.createElement('small');unit.textContent=modelOneUnits[index];output.append(unit);
+      let bounds=input.parentElement.querySelector('.model-one-input-range');
+      if(!bounds){bounds=document.createElement('small');bounds.className='model-one-input-range';input.after(bounds)}
+      bounds.textContent=`Demo control range: ${input.min}–${input.max} ${modelOneUnits[index]} · step ${input.step}`;
     }
     modelOneSensorIds.forEach((id,index)=>{
       const input=document.getElementById(id);
@@ -1308,7 +1590,7 @@
       scores.forEach(item=>{
         const row=document.createElement('div');row.className='model-one-class-row';
         const label=document.createElement('span');label.textContent=item.label;
-        const score=document.createElement('b');score.textContent=`${(Number(item.raw_score)*100).toFixed(2)}%`;
+        const score=document.createElement('b');score.textContent=Number(item.raw_score).toFixed(4);
         const track=document.createElement('i');const fill=document.createElement('span');
         fill.style.width=`${Math.max(0,Math.min(100,Number(item.raw_score)*100))}%`;
         track.append(fill);row.append(label,score,track);host.append(row);
@@ -1348,13 +1630,15 @@
       try{
         const sensors=modelOneSensorIds.map(id=>Number(document.getElementById(id).value));
         checkedReadings=Object.fromEntries(sensors.map((value,index)=>[readingNames[index],value]));
-        const response=await fetch('/api/models/temporal-telemetry/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sensors})});
+        const response=await fetch('/api/models/temporal-telemetry/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sensors,activity_context:activityContext.value})});
         const result=await readModelOneJson(response);
         if(!response.ok)throw new Error(result.error||'The saved model could not run.');
         document.querySelector('#model-one-output-state').textContent='EXPERIMENTAL NETWORK OUTPUT';
         document.querySelector('#model-one-top-class').textContent=result.top_class_label;
-        document.querySelector('#model-one-top-score').textContent=`${(Number(result.top_class_raw_score)*100).toFixed(2)}%`;
+        document.querySelector('#model-one-top-score').textContent=Number(result.top_class_raw_score).toFixed(4);
         document.querySelector('#model-one-output-note').textContent=`${result.input_mode}. This is the network's top-ranked state label; its score is uncalibrated.`;
+        latestModelOneResult=result;
+        updateActivityContextNote(result.top_class_label,result.rule_hypothesis);
         renderModelOneScores(result.class_scores||[]);
         renderModelOneRuleHypothesis(result.rule_hypothesis);
         modelOneStatus.textContent='MODEL RAN · OUTPUT NOT CLINICALLY VALIDATED';
@@ -1363,7 +1647,9 @@
         document.querySelector('#model-one-output-state').textContent='MODEL UNAVAILABLE';
         document.querySelector('#model-one-top-class').textContent='Could not run the saved model';
         document.querySelector('#model-one-output-note').textContent=error.message;
+        latestModelOneResult=null;
         renderModelOneRuleHypothesis(null);
+        activityContextNote.textContent='The model did not return a result, so no activity-context interpretation is available.';
         saveModelOneReading(null,error.message,checkedReadings);
       }finally{
         modelOneButton.disabled=false;
@@ -1440,7 +1726,7 @@
           message.sources.forEach(source=>{
             if(!source||typeof source.title!=='string'||typeof source.url!=='string')return;
             let url;try{url=new URL(source.url)}catch{return}
-            if(url.protocol!=='https:'||!['www.nhs.uk','www.cdc.gov','www.nhlbi.nih.gov'].includes(url.hostname))return;
+            if(url.protocol!=='https:'||!['www.nhs.uk','www.cdc.gov','www.nhlbi.nih.gov','medlineplus.gov','www.medlineplus.gov','www.who.int'].includes(url.hostname))return;
             const link=document.createElement('a');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.title;sources.append(link);
           });
           if(sources.childElementCount)bubble.append(sources);
@@ -1489,10 +1775,10 @@
     }
     function saveModelOneReading(result,error,readingValues){
       const readings=readingValues||Object.fromEntries(modelOneSensorIds.map((id,index)=>[readingNames[index],Number(document.getElementById(id).value)]));
-      const record={checked_at:new Date().toISOString(),readings,status:error?'model unavailable':'model ran'};
+      const record={checked_at:new Date().toISOString(),readings,activity_context:activityContext.value,status:error?'model unavailable':'model ran'};
       if(result){record.network_label=String(result.top_class_label||'');record.top_class_raw_score=Number(result.top_class_raw_score);record.rule_label=String(result.rule_hypothesis?.label||'')}
       if(error)record.error=String(error).slice(0,240);
-      readingHistory=[record,...readingHistory].slice(0,100);persistReadingHistory();renderReadingHistory();
+      readingHistory=[record,...readingHistory].slice(0,100);persistReadingHistory();renderReadingHistory();if(result)updateActivityContextNote(result.top_class_label,result.rule_hypothesis);
     }
     async function assistantPost(path,payload){
       let response;
@@ -1611,6 +1897,7 @@
     const organResize=new ResizeObserver(()=>{
       const rect=organCanvas.getBoundingClientRect();
       if(!rect.width||!rect.height)return;
+      if(!organRenderer)return;
       organRenderer.setSize(rect.width,rect.height,false);
       organCamera.aspect=rect.width/rect.height;
       organCamera.updateProjectionMatrix();
@@ -1618,8 +1905,13 @@
     organResize.observe(document.querySelector('#organ-viewport'));
 
     const organClock=new THREE.Clock();
+    let anatomyVisible=false,lastOrganDraw=0;
+    if('IntersectionObserver' in window){const organVisibilityObserver=new IntersectionObserver(entries=>{anatomyVisible=entries.some(entry=>entry.isIntersecting);if(anatomyVisible&&organRenderer)organRenderer.render(organScene,organCamera)});organVisibilityObserver.observe(organViewport)}
     function animateOrgans(){
       requestAnimationFrame(animateOrgans);
+      const now=performance.now();
+      if(!anatomyVisible||!organRenderer||document.hidden||now-lastOrganDraw<33)return;
+      lastOrganDraw=now;
       const t=organClock.getElapsedTime();
       if(organMotion){
         const heartPhase=(t*heartBpm/60)%1;

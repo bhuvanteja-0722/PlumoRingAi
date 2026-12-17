@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="pages.css">
-  <script>try{const t=localStorage.getItem('plumoring-finish');if(['gold','black','doomsday'].includes(t))document.documentElement.dataset.theme=t;const m=localStorage.getItem('plumoring-motion');if(['system','full','reduced'].includes(m))document.documentElement.dataset.motion=m}catch{}</script>
+  <script>try{const t=localStorage.getItem('plumoring-finish');if(['gold','black','doomsday','crimson','arctic','rose','athena','batman'].includes(t))document.documentElement.dataset.theme=t;const m=localStorage.getItem('plumoring-motion');if(['system','full','reduced'].includes(m))document.documentElement.dataset.motion=m}catch{}</script>
 </head>
 <body>
   <main class="utility-page">
@@ -30,7 +30,12 @@
             <fieldset class="choice-grid" aria-label="Choose a ring finish">
               <div class="choice"><input id="finish-gold" type="radio" name="finish" value="gold"><label for="finish-gold"><b>Aurelia</b><span><i style="--swatch:#d1ad67"></i> Gold</span></label></div>
               <div class="choice"><input id="finish-black" type="radio" name="finish" value="black"><label for="finish-black"><b>Nocturne</b><span><i style="--swatch:#bbc6bf"></i> Onyx</span></label></div>
-              <div class="choice"><input id="finish-doomsday" type="radio" name="finish" value="doomsday"><label for="finish-doomsday"><b>Latverian armor</b><span><i style="--swatch:#9ac29a"></i> Doomsday</span></label></div>
+              <div class="choice"><input id="finish-doomsday" type="radio" name="finish" value="doomsday"><label for="finish-doomsday"><b>Latverian mask</b><span><i style="--swatch:#9ac29a"></i> Doom</span></label></div>
+              <div class="choice"><input id="finish-crimson" type="radio" name="finish" value="crimson"><label for="finish-crimson"><b>Crimson</b><span><i style="--swatch:#ff1b24"></i> Red / black</span></label></div>
+              <div class="choice"><input id="finish-arctic" type="radio" name="finish" value="arctic"><label for="finish-arctic"><b>Arctic</b><span><i style="--swatch:#45baff"></i> Blue / ice</span></label></div>
+              <div class="choice"><input id="finish-rose" type="radio" name="finish" value="rose"><label for="finish-rose"><b>Rose</b><span><i style="--swatch:#ef9fbd"></i> Blush</span></label></div>
+              <div class="choice"><input id="finish-athena" type="radio" name="finish" value="athena"><label for="finish-athena"><b>Athena</b><span><i style="--swatch:#c78af0"></i> Amethyst</span></label></div>
+              <div class="choice"><input id="finish-batman" type="radio" name="finish" value="batman"><label for="finish-batman"><b>Dark Knight</b><span><i style="--swatch:#f5c542"></i> Black / gold bat emblem</span></label></div>
             </fieldset>
           </section>
           <section class="setting-card" aria-labelledby="motion-title">
@@ -54,13 +59,13 @@
     <footer class="utility-footer"><span>PLUMORING AI · BROWSER PREFERENCES</span><nav aria-label="Project information"><a href="index.html">Ring studio</a><a href="privacy.html">Privacy</a></nav></footer>
   </main>
   <script>
-    const finishNames={gold:'GOLD',black:'ONYX',doomsday:'DOOMSDAY'};
+    const finishNames={gold:'GOLD',black:'ONYX',doomsday:'DOOM',crimson:'RED / BLACK',arctic:'ARCTIC',rose:'ROSE',athena:'ATHENA',batman:'BATMAN'};
     const validFinish=value=>Object.hasOwn(finishNames,value)?value:'gold';
     const validMotion=value=>['system','full','reduced'].includes(value)?value:'system';
     function readPreference(key,fallback){try{return localStorage.getItem(key)||fallback}catch{return fallback}}
     let currentFinish=validFinish(document.documentElement.dataset.theme||readPreference('plumoring-finish','gold'));
     let currentMotion=validMotion(document.documentElement.dataset.motion||readPreference('plumoring-motion','system'));
-    function updateThemeColor(){document.querySelector('meta[name="theme-color"]').content=currentFinish==='gold'?'#111411':currentFinish==='black'?'#090c0d':'#0d1711'}
+    function updateThemeColor(){document.querySelector('meta[name="theme-color"]').content={gold:'#111411',black:'#090c0d',doomsday:'#0d1711',crimson:'#16090c',arctic:'#08131d',rose:'#1b1014',athena:'#17101e',batman:'#11100c'}[currentFinish]}
     function savePreference(key,value){try{localStorage.setItem(key,value);return true}catch{return false}}
     function announce(message){document.querySelector('#save-status').textContent=message}
     function chooseFinish(value){currentFinish=validFinish(value);document.body.dataset.theme=currentFinish;document.documentElement.dataset.theme=currentFinish;document.querySelector(`#finish-${currentFinish}`).checked=true;document.querySelector('#finish-state').textContent=finishNames[currentFinish];updateThemeColor();announce(savePreference('plumoring-finish',currentFinish)?'Finish saved in this browser.':'This browser could not save the finish preference.')}

@@ -53,6 +53,7 @@ TOLIFE_TREND_METRICS_PATH = ROOT / "models" / "tolife_personalized_trend_metrics
 HEALTHRING_METRICS_PATH = ROOT / "models" / "healthring_ring_vitals_metrics.json"
 BIDMC_RR_METRICS_PATH = ROOT / "models" / "bidmc_ppg_respiratory_rate_metrics.json"
 TOLIFE_ASSOCIATION_PATH = ROOT / "models" / "tolife_clinical_associations.json"
+PHYSIONET_SEPSIS_METRICS_PATH = ROOT / "models" / "physionet_sepsis_icu_baseline_metrics.json"
 MODEL_REPORTS = {
     METRICS_PATH.name: METRICS_PATH,
     COPD_PPG_METRICS_PATH.name: COPD_PPG_METRICS_PATH,
@@ -62,6 +63,7 @@ MODEL_REPORTS = {
     HEALTHRING_METRICS_PATH.name: HEALTHRING_METRICS_PATH,
     BIDMC_RR_METRICS_PATH.name: BIDMC_RR_METRICS_PATH,
     TOLIFE_ASSOCIATION_PATH.name: TOLIFE_ASSOCIATION_PATH,
+    PHYSIONET_SEPSIS_METRICS_PATH.name: PHYSIONET_SEPSIS_METRICS_PATH,
 }
 WEB_PAGES = {"favicon.svg", "responsive.css", "pages.css", "privacy.html", "settings.html", "404.html"}
 ASSET_ALLOWLIST = {"anatomical-heart.glb", "visible-human-lungs.glb"}
@@ -82,6 +84,10 @@ CHAT_LANGUAGES = {
     "sa-IN": "Sanskrit", "mai-IN": "Maithili", "sat-IN": "Santali",
 }
 PULMONARY_CHAT_SOURCES = {
+    "heart rate": {"title": "MedlinePlus · Fast heart rate", "url": "https://medlineplus.gov/ency/article/007855.htm"},
+    "rapid breathing": {"title": "MedlinePlus · Rapid shallow breathing", "url": "https://www.medlineplus.gov/ency/article/007198.htm"},
+    "lung disease": {"title": "MedlinePlus · Lung diseases", "url": "https://medlineplus.gov/lungdiseases.html"},
+    "copd who": {"title": "WHO · COPD fact sheet", "url": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)"},
     "asthma": {"title": "CDC · Asthma symptoms", "url": "https://www.cdc.gov/asthma/about/index.html"},
     "copd": {"title": "CDC · COPD symptoms", "url": "https://www.cdc.gov/copd/about/index.html"},
     "pneumonia": {"title": "NHS · Pneumonia", "url": "https://www.nhs.uk/conditions/pneumonia/"},
@@ -113,7 +119,18 @@ def home():
 def assets(filename: str):
     if filename not in ASSET_ALLOWLIST:
         abort(404)
-    return send_from_directory(ROOT / "assets", filename)
+    asset_dir = ROOT / "assets"
+    accepts_gzip = "gzip" in request.headers.get("Accept-Encoding", "").lower()
+    compressed = asset_dir / f"{filename}.gz"
+    if accepts_gzip and compressed.is_file():
+        response = send_from_directory(asset_dir, compressed.name, conditional=True, max_age=60 * 60 * 24 * 30)
+        response.headers["Content-Encoding"] = "gzip"
+        response.headers["Content-Type"] = "model/gltf-binary"
+        response.headers["Vary"] = "Accept-Encoding"
+    else:
+        response = send_from_directory(asset_dir, filename, conditional=True, max_age=60 * 60 * 24 * 30)
+    response.headers["Cache-Control"] = "public, max-age=2592000, immutable"
+    return response
 
 
 @app.get("/models/<path:filename>")
@@ -268,7 +285,7 @@ def assistant_status():
     })
 
 
-def _local_chat_answer(question: str) -> tuple[str, list[dict[str, str]]]:
+def _local_chat_answer(question: str, readings: list[dict[str, float]] | None = None) -> tuple[str, list[dict[str, str]]]:
     """Answer a small, cited set of general questions without a remote AI key."""
     text = " ".join(question.lower().replace("’", "'").split())
     symptom_question = any(word in text for word in ("symptom", "simptom", "sign", "feel"))
@@ -284,6 +301,19 @@ def _local_chat_answer(question: str) -> tuple[str, list[dict[str, str]]]:
             "ring prototype cannot assess or manage an emergency."
         )
         sources.append(PULMONARY_CHAT_SOURCES["breathing"])
+    elif any(term in text for term in ("at rest", "resting", "was resting", "not exercising", "wasn't exercising", "wasnt exercising", "without exercise", "could it be an issue", "could it matter", "repeated readings", "keeps showing", "again and again", "many times")):
+        latest = readings[-1] if readings else None
+        measured = ""
+        if latest:
+            hr, rr = latest["hr"], latest["rr"]
+            measured = f" In the latest shared demo snapshot, the entered pulse is {hr:g} bpm and breathing rate is {rr:g} per minute."
+        answer = (
+            "Yes—if a high pulse or fast breathing is truly present while resting, especially across repeated checks, it can deserve attention; an activity/exercise model label is not proof that you exercised and is not an all-clear. "
+            "For adults, common resting reference examples are pulse 60–100 beats/min and breathing 12–20 breaths/min, though age, health, medicines, and circumstances matter."
+            + measured + " Similar readings can occur with asthma or COPD symptoms, pneumonia or another infection, and non-lung causes such as fever, recent exertion/recovery, dehydration, pain, anxiety, some medicines, anemia, or a heart-rhythm problem. These are general possibilities to discuss with a clinician, not diseases inferred by this ring or chatbot. "
+            "If repeated readings stay high after quiet rest, contact a clinician. Severe breathing difficulty, chest pain, fainting, blue/gray lips, or rapidly worsening symptoms need urgent medical attention."
+        )
+        sources.extend((PULMONARY_CHAT_SOURCES["heart rate"], PULMONARY_CHAT_SOURCES["rapid breathing"], PULMONARY_CHAT_SOURCES["pneumonia"], PULMONARY_CHAT_SOURCES["asthma"], PULMONARY_CHAT_SOURCES["copd"]))
     elif any(term in text for term in ("detect", "diagnos", "predict my", "do i have", "probability", "disease from", "model output")):
         answer = (
             "PlumoRing AI does not have a validated model that diagnoses pulmonary disease from these readings. "
@@ -305,7 +335,12 @@ def _local_chat_answer(question: str) -> tuple[str, list[dict[str, str]]]:
             "trouble taking deep breaths, and extra mucus. Symptoms alone do not confirm COPD; clinical assessment "
             "is needed, and this prototype cannot diagnose it."
         )
-        sources.append(PULMONARY_CHAT_SOURCES["copd"])
+        sources.extend((PULMONARY_CHAT_SOURCES["copd"], PULMONARY_CHAT_SOURCES["copd who"]))
+    elif "lung disease" in text or "lung diseases" in text:
+        answer = (
+            "Lung disease is a broad term that includes airway conditions such as asthma and COPD, infections such as pneumonia, and other disorders affecting lung tissue or circulation. Similar symptoms and vital-sign changes can have many causes; this prototype cannot identify which condition, if any, is present."
+        )
+        sources.extend((PULMONARY_CHAT_SOURCES["lung disease"], PULMONARY_CHAT_SOURCES["copd who"]))
     elif any(term in text for term in ("sleep apnea", "sleep apnoea", "apnea", "apnoea")):
         answer = (
             "Sleep-apnea symptoms can include breathing pauses during sleep, loud snoring, gasping for air, and "
@@ -403,7 +438,13 @@ def assistant_chat():
         question = next((message["content"] for message in reversed(cleaned_messages) if message["role"] == "user"), "")
         if not question:
             return jsonify({"error": "Add a user message before asking the local reference chat."}), 400
-        answer, sources = _local_chat_answer(question)
+        readings = None
+        if include_history:
+            try:
+                readings = _validated_readings(payload.get("readings"))
+            except ValueError as exc:
+                return jsonify({"error": str(exc)}), 400
+        answer, sources = _local_chat_answer(question, readings)
         return jsonify({"answer": answer, "mode": "local-reference", "sources": sources, "requested_language": language, "response_language": "en-IN"})
     readings_context = ""
     if include_history:
@@ -418,7 +459,7 @@ def assistant_chat():
                 break
     try:
         answer = _assistant_text(
-            _language_instruction(language) + " You are PlumoRing AI's educational pulmonary-research chatbot. Answer questions about the project, respiratory health concepts, and general wellness in concise, accessible language. Never diagnose, tell someone they may have a specific disease based on these inputs, estimate disease probability, provide treatment/medication instructions, or say the prototype detected a condition. Model 1 returns uncalibrated telemetry-state classes and is not a pulmonary disease model. The app's demo rule labels are unvalidated and cannot establish disease. If asked about personal symptoms, explain this limitation and suggest speaking with a qualified clinician for persistent or concerning symptoms. For severe breathing difficulty, blue/grey lips, fainting, or other emergency symptoms, advise contacting local emergency services now. Do not infer age, sex, height, weight, or identity. No medical tools are available.",
+            _language_instruction(language) + " You are PlumoRing AI's educational pulmonary-research chatbot. Answer questions about the project, respiratory health concepts, and general wellness in concise, accessible language. Never diagnose, say the prototype detected or predicts a disease, infer a specific disease as the likely explanation from these readings, estimate disease probability, or provide treatment/medication instructions. When asked whether repeated readings at rest may matter, explain that an activity label does not account for activity the user did not report and repeated verified abnormalities merit clinician review. You may list general conditions that can produce overlapping symptoms or vital-sign changes (for example asthma/COPD symptoms or pneumonia with infection symptoms), plus non-lung causes, only as broad education and clearly state they are not inferred from these inputs. Model 1 returns uncalibrated telemetry-state classes and is not a pulmonary disease model. The app's demo rule labels are unvalidated and cannot establish disease. For persistent or concerning symptoms suggest speaking with a qualified clinician. For severe breathing difficulty, blue/grey lips, fainting, or other emergency symptoms, advise contacting local emergency services now. Do not infer age, sex, height, weight, or identity. No medical tools are available.",
             cleaned_messages,
             max_output_tokens=450,
         )
