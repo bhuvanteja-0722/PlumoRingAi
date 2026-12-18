@@ -40,7 +40,7 @@ def patient_split(path: Path) -> str:
     return "test" if bucket < 2 else "train"
 
 
-def load_records() -> tuple[pd.DataFrame, np.ndarray, np.ndarray, dict[str, int]]:
+def load_records() -> tuple[pd.DataFrame, np.ndarray, np.ndarray, np.ndarray, dict[str, int]]:
     paths = sorted(DATA_ROOT.glob("training_set*/*.psv"))
     if not paths:
         raise SystemExit(
@@ -73,11 +73,11 @@ def load_records() -> tuple[pd.DataFrame, np.ndarray, np.ndarray, dict[str, int]
     X = pd.concat(frames, ignore_index=True)
     y_all = np.concatenate(labels)
     split_all = np.concatenate(splits)
-    return X, y_all, split_all, patient_counts
+    return X, y_all, split_all, np.concatenate(groups), patient_counts
 
 
 def main() -> None:
-    X, y, splits, patient_counts = load_records()
+    X, y, splits, _groups, patient_counts = load_records()
     train = splits == "train"
     test = splits == "test"
     if not y[train].any() or not y[test].any():

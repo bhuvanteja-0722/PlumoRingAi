@@ -8,12 +8,13 @@ import math
 from pathlib import Path
 from typing import Any
 
-import joblib
-import pandas as pd
+import numpy as np
+import torch
+from icu_sepsis_network import build_network
 
 ROOT = Path(__file__).resolve().parent
-MODEL_PATH = ROOT / "models" / "physionet_sepsis_icu_baseline.joblib"
-METRICS_PATH = ROOT / "models" / "physionet_sepsis_icu_baseline_metrics.json"
+MODEL_PATH = ROOT / "models" / "physionet_sepsis_icu_mlp.pt"
+METRICS_PATH = ROOT / "models" / "physionet_sepsis_icu_mlp_metrics.json"
 FEATURES = [
     "HR", "O2Sat", "Temp", "SBP", "MAP", "DBP", "Resp", "EtCO2",
     "BaseExcess", "HCO3", "FiO2", "pH", "PaCO2", "SaO2", "BUN",
@@ -30,6 +31,7 @@ BOUNDS = {
     "HospAdmTime": (-10000, 1000), "ICULOS": (0, 10000),
 }
 _model: Any = None
+_preprocessing: dict[str, np.ndarray] | None = None
 
 
 def status() -> dict[str, Any]:
@@ -40,7 +42,9 @@ def status() -> dict[str, Any]:
     except (OSError, ValueError):
         pass
     return {
-        "model_id": "physionet-2019-sepsis-icu-baseline",
+        "model_id": "physionet-2019-sepsis-icu-mlp",
+        "model_type": "PyTorch multilayer perceptron (deep neural network)",
+        "architecture": metrics.get("architecture"),
         "ready": MODEL_PATH.is_file(),
         "target": "PhysioNet 2019 SepsisLabel early-warning window (up to 6 hours before clinician-defined onset)",
         "input_features": FEATURES,
@@ -87,19 +91,34 @@ def validate_record(record: Any) -> dict[str, float]:
 
 
 def predict(record: Any) -> dict[str, Any]:
-    global _model
+    global _model, _preprocessing
     values = validate_record(record)
     if _model is None:
         if not MODEL_PATH.is_file():
             raise RuntimeError("Saved ICU sepsis model is missing. Run scripts/train_physionet_sepsis_baseline.py with the dataset installed.")
-        artifact = joblib.load(MODEL_PATH)
-        if not isinstance(artifact, dict) or artifact.get("features") != FEATURES or not hasattr(artifact.get("pipeline"), "predict_proba"):
-            raise RuntimeError("Saved model artifact does not match the ICU feature contract.")
-        _model = artifact["pipeline"]
-    row = pd.DataFrame([[values.get(feature, float("nan")) for feature in FEATURES]], columns=FEATURES)
-    score = float(_model.predict_proba(row)[0, 1])
+        artifact = torch.load(MODEL_PATH, map_location="cpu", weights_only=True)
+        if not isinstance(artifact, dict) or artifact.get("features") != FEATURES or not isinstance(artifact.get("state_dict"), dict):
+            raise RuntimeError("Saved neural-network artifact does not match the ICU feature contract.")
+        architecture_config = artifact.get("architecture_config") or {
+            "architecture": "dense_mlp", "hidden_sizes": [64, 32], "dropout": 0.15,
+        }
+        _model = build_network(architecture_config, input_size=len(FEATURES) * 2)
+        _model.load_state_dict(artifact["state_dict"])
+        _model.eval()
+        _preprocessing = {
+            key: np.asarray(artifact[key], dtype=np.float32)
+            for key in ("medians", "means", "scales")
+        }
+    row = np.asarray([[values.get(feature, np.nan) for feature in FEATURES]], dtype=np.float32)
+    missing = ~np.isfinite(row)
+    row = np.where(missing, _preprocessing["medians"], row)
+    row = (row - _preprocessing["means"]) / _preprocessing["scales"]
+    row = np.concatenate((row, missing.astype(np.float32)), axis=1)
+    with torch.no_grad():
+        score = float(torch.sigmoid(_model(torch.from_numpy(row))).item())
     return {
-        "model_id": "physionet-2019-sepsis-icu-baseline",
+        "model_id": "physionet-2019-sepsis-icu-mlp",
+        "model_type": "PyTorch multilayer perceptron (deep neural network)",
         "target": "PhysioNet 2019 SepsisLabel early-warning window",
         "raw_score": score,
         "score_type": "uncalibrated model score; not a probability",

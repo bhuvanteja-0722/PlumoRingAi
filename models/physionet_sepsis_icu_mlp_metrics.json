@@ -1,0 +1,135 @@
+{
+  "model_id": "physionet-2019-sepsis-icu-mlp",
+  "model_type": "PyTorch deep neural network for tabular ICU chart data",
+  "architecture": "Residual MLP \u00b7 128-unit stem \u00b7 2 residual blocks",
+  "architecture_config": {
+    "name": "Residual MLP width 128",
+    "architecture": "residual_mlp",
+    "width": 128,
+    "blocks": 2,
+    "dropout": 0.25,
+    "pos_weight": 3.0
+  },
+  "dataset": "PhysioNet/Computing in Cardiology Challenge 2019 training set A and B",
+  "target": "challenge SepsisLabel six-hour early-warning window",
+  "split": "deterministic patient-level outer 80/20 holdout; inner patient-grouped validation drawn only from outer training patients",
+  "train_patients": 32263,
+  "test_patients": 8073,
+  "train_hourly_rows": 1230615,
+  "test_hourly_rows": 311230,
+  "inner_validation_hourly_rows": 123708,
+  "inner_validation_average_precision": 0.05351705786292825,
+  "candidate_validation_results": [
+    {
+      "name": "Dense MLP 64-32 (previous baseline)",
+      "average_precision": 0.04686823349817374,
+      "positive_prevalence": 0.011688815598021146,
+      "config": {
+        "name": "Dense MLP 64-32 (previous baseline)",
+        "architecture": "dense_mlp",
+        "hidden_sizes": [
+          64,
+          32
+        ],
+        "dropout": 0.15,
+        "pos_weight": 10.0
+      }
+    },
+    {
+      "name": "Dense MLP 128-64-32",
+      "average_precision": 0.05089075116681564,
+      "positive_prevalence": 0.011688815598021146,
+      "config": {
+        "name": "Dense MLP 128-64-32",
+        "architecture": "dense_mlp",
+        "hidden_sizes": [
+          128,
+          64,
+          32
+        ],
+        "dropout": 0.2,
+        "pos_weight": 5.0
+      }
+    },
+    {
+      "name": "Residual MLP width 64",
+      "average_precision": 0.052881606709495294,
+      "positive_prevalence": 0.011688815598021146,
+      "config": {
+        "name": "Residual MLP width 64",
+        "architecture": "residual_mlp",
+        "width": 64,
+        "blocks": 2,
+        "dropout": 0.2,
+        "pos_weight": 5.0
+      }
+    },
+    {
+      "name": "Residual MLP width 128",
+      "average_precision": 0.05351705786292825,
+      "positive_prevalence": 0.011688815598021146,
+      "config": {
+        "name": "Residual MLP width 128",
+        "architecture": "residual_mlp",
+        "width": 128,
+        "blocks": 2,
+        "dropout": 0.25,
+        "pos_weight": 3.0
+      }
+    }
+  ],
+  "test_positive_prevalence": 0.011647334768499181,
+  "test_roc_auc": 0.7785116236732174,
+  "test_average_precision": 0.05475961357384576,
+  "no_skill_average_precision": 0.011647334768499181,
+  "test_brier_score_uncalibrated": 0.012305477054288286,
+  "no_skill_brier_reference": 0.01151167436128969,
+  "training_weighted_bce_by_epoch": [
+    0.15376118126605742,
+    0.13211954929891193,
+    0.13009875731578527,
+    0.12912221902520307,
+    0.1281871002746971
+  ],
+  "epochs": 5,
+  "tuning_epochs": 4,
+  "batch_size": 4096,
+  "optimizer": "AdamW, learning rate 0.0005, weight decay 0.0001",
+  "loss": "BCEWithLogitsLoss with positive weight 3.0; raw outputs are not calibrated probabilities",
+  "validation_threshold_at_recall_50": 0.05188162624835968,
+  "heldout_precision_at_validation_threshold": 0.050536454523287005,
+  "heldout_recall_at_validation_threshold": 0.4573793103448276,
+  "device": "mps",
+  "features": [
+    "HR",
+    "O2Sat",
+    "Temp",
+    "SBP",
+    "MAP",
+    "DBP",
+    "Resp",
+    "EtCO2",
+    "BaseExcess",
+    "HCO3",
+    "FiO2",
+    "pH",
+    "PaCO2",
+    "SaO2",
+    "BUN",
+    "Creatinine",
+    "Glucose",
+    "Lactate",
+    "Potassium",
+    "Hgb",
+    "WBC",
+    "Platelets",
+    "Age",
+    "Gender",
+    "HospAdmTime",
+    "ICULOS"
+  ],
+  "probabilities_calibrated": false,
+  "clinical_use": false,
+  "ring_data": false,
+  "notice": "Research-only ICU chart model. The threshold precision is a retrospective descriptive metric, not a clinical cutoff. Not a ring model, diagnosis, calibrated probability, alert, or care recommendation."
+}
