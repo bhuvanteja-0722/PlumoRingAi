@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 
 from flask import Flask, abort, jsonify, request, send_from_directory
 
-from telemetry_state_model import ModelUnavailable, predict_state, runtime_status
+from icu_sepsis_model import predict as predict_icu_sepsis, status as icu_sepsis_status
 
 
 ROOT = Path(__file__).resolve().parent
@@ -84,6 +84,8 @@ CHAT_LANGUAGES = {
     "sa-IN": "Sanskrit", "mai-IN": "Maithili", "sat-IN": "Santali",
 }
 PULMONARY_CHAT_SOURCES = {
+    "sepsis": {"title": "CDC · About sepsis", "url": "https://www.cdc.gov/sepsis/about/index.html"},
+    "physionet sepsis": {"title": "PhysioNet · 2019 sepsis challenge", "url": "https://physionet.org/content/challenge-2019/1.0.0/"},
     "heart rate": {"title": "MedlinePlus · Fast heart rate", "url": "https://medlineplus.gov/ency/article/007855.htm"},
     "rapid breathing": {"title": "MedlinePlus · Rapid shallow breathing", "url": "https://www.medlineplus.gov/ency/article/007198.htm"},
     "lung disease": {"title": "MedlinePlus · Lung diseases", "url": "https://medlineplus.gov/lungdiseases.html"},
@@ -281,7 +283,7 @@ def assistant_status():
         "supported_languages": CHAT_LANGUAGES,
         "speech_input": "browser",
         "speech_output": "browser",
-        "topics": ["Asthma", "COPD", "Bronchitis", "Pneumonia", "Sleep apnea", "Project and model questions"],
+        "topics": ["Sepsis", "Asthma", "COPD", "Bronchitis", "Pneumonia", "Sleep apnea", "Project and model questions"],
     })
 
 
@@ -301,6 +303,18 @@ def _local_chat_answer(question: str, readings: list[dict[str, float]] | None = 
             "ring prototype cannot assess or manage an emergency."
         )
         sources.append(PULMONARY_CHAT_SOURCES["breathing"])
+    elif "sepsis" in text:
+        answer = (
+            "Sepsis is life-threatening organ dysfunction caused by the body's dysregulated response to infection. "
+            "Model 1 uses one hourly ICU chart row to score only the PhysioNet 2019 SepsisLabel early-warning window, "
+            "defined as up to six hours before clinician-recorded onset. The displayed raw score is uncalibrated: it "
+            "is not a percent probability, diagnosis, alert, or treatment recommendation. It cannot identify the "
+            "infection source or detect asthma, COPD, pneumonia, or another disease. The training data are ICU "
+            "hospital records, not ring measurements, so this experiment does not show that the ring detects sepsis. "
+            "The held-out results are internal to this dataset and do not establish clinical accuracy or performance "
+            "at another hospital."
+        )
+        sources.extend((PULMONARY_CHAT_SOURCES["sepsis"], PULMONARY_CHAT_SOURCES["physionet sepsis"]))
     elif any(term in text for term in ("at rest", "resting", "was resting", "not exercising", "wasn't exercising", "wasnt exercising", "without exercise", "could it be an issue", "could it matter", "repeated readings", "keeps showing", "again and again", "many times")):
         latest = readings[-1] if readings else None
         measured = ""
@@ -316,11 +330,11 @@ def _local_chat_answer(question: str, readings: list[dict[str, float]] | None = 
         sources.extend((PULMONARY_CHAT_SOURCES["heart rate"], PULMONARY_CHAT_SOURCES["rapid breathing"], PULMONARY_CHAT_SOURCES["pneumonia"], PULMONARY_CHAT_SOURCES["asthma"], PULMONARY_CHAT_SOURCES["copd"]))
     elif any(term in text for term in ("detect", "diagnos", "predict my", "do i have", "probability", "disease from", "model output")):
         answer = (
-            "PlumoRing AI does not have a validated model that diagnoses pulmonary disease from these readings. "
-            "The displayed telemetry classes and rule labels are experimental previews, not disease findings. "
-            "The research topics are COPD flare forecasting, COPD-versus-control PPG, asthma worsening, and "
-            "apnea/hypopnea event windows; none is a patient-facing diagnosis. Pneumonia, bronchitis, and "
-            "respiratory infection are not testable from the available labeled datasets."
+            "Model 1 is an experimental ICU-record model for the PhysioNet 2019 SepsisLabel early-warning window "
+            "only. It scores ordinary ICU chart fields, not ring measurements. Its output is uncalibrated and is not "
+            "a diagnosis, probability, alert, or clinical decision threshold. It does not detect asthma, COPD, "
+            "pneumonia, bronchitis, or other diseases. Reliable ring-based disease research would require many "
+            "people wearing the ring for longer periods with clinically confirmed outcomes and reference measurements."
         )
     elif "asthma" in text:
         answer = (
@@ -357,23 +371,22 @@ def _local_chat_answer(question: str, readings: list[dict[str, float]] | None = 
         sources.append(PULMONARY_CHAT_SOURCES["bronchitis"])
     elif "pneumonia" in text or "infection" in text or symptom_question:
         answer = (
-            "If you mean the demo's respiratory-infection label, it is only an illustrative rule label; it does not "
-            "mean you have an infection. Chest infections such as pneumonia can involve cough, shortness of breath, "
+            "Chest infections such as pneumonia can involve cough, shortness of breath, "
             "fever, chest pain, body aches, or fatigue. These symptoms overlap across conditions, so a clinician "
             "must assess them. Arrange a check-up for persistent or worsening symptoms."
         )
         sources.extend((PULMONARY_CHAT_SOURCES["pneumonia"], PULMONARY_CHAT_SOURCES["bronchitis"]))
     elif any(term in text for term in ("project", "dataset", "research", "history", "score", "model", "ring")):
         answer = (
-            "This is a software research prototype. Model 1 returns uncalibrated telemetry-state scores, not "
-            "pulmonary disease probabilities. Dataset studies are separate retrospective research tasks, and their "
-            "results do not validate a disease detector for this ring. You can ask about asthma, COPD, bronchitis, "
-            "pneumonia, or sleep-apnea symptoms for general education."
+            "This is a software research prototype. Model 1 uses named ICU chart values to score the PhysioNet "
+            "2019 SepsisLabel early-warning target only. Its score is uncalibrated and is not a diagnosis or "
+            "probability. The ICU data do not validate the proposed ring, and this model does not classify other "
+            "diseases. You can ask about sepsis, asthma, COPD, bronchitis, pneumonia, or sleep-apnea symptoms for education."
         )
     else:
         answer = (
-            "I can answer a limited set of general pulmonary-health and project questions locally. Try asking about "
-            "symptoms of asthma, COPD, bronchitis, pneumonia, sleep apnea, or how PlumoRing's research results work. "
+            "I can answer a limited set of general health and project questions locally. Try asking about sepsis, "
+            "asthma, COPD, bronchitis, pneumonia, sleep apnea, or how PlumoRing's research results work. "
             "I cannot diagnose a condition from readings."
         )
     answer += "\n\nThis is general information, not a diagnosis or treatment plan."
@@ -459,7 +472,7 @@ def assistant_chat():
                 break
     try:
         answer = _assistant_text(
-            _language_instruction(language) + " You are PlumoRing AI's educational pulmonary-research chatbot. Answer questions about the project, respiratory health concepts, and general wellness in concise, accessible language. Never diagnose, say the prototype detected or predicts a disease, infer a specific disease as the likely explanation from these readings, estimate disease probability, or provide treatment/medication instructions. When asked whether repeated readings at rest may matter, explain that an activity label does not account for activity the user did not report and repeated verified abnormalities merit clinician review. You may list general conditions that can produce overlapping symptoms or vital-sign changes (for example asthma/COPD symptoms or pneumonia with infection symptoms), plus non-lung causes, only as broad education and clearly state they are not inferred from these inputs. Model 1 returns uncalibrated telemetry-state classes and is not a pulmonary disease model. The app's demo rule labels are unvalidated and cannot establish disease. For persistent or concerning symptoms suggest speaking with a qualified clinician. For severe breathing difficulty, blue/grey lips, fainting, or other emergency symptoms, advise contacting local emergency services now. Do not infer age, sex, height, weight, or identity. No medical tools are available.",
+            _language_instruction(language) + " You are PlumoRing AI's educational health-research chatbot. Model 1 is a research-only model trained on PhysioNet 2019 ICU chart data to score that dataset's SepsisLabel early-warning window only. The score is uncalibrated, not a percent probability, diagnosis, alert, or care threshold. It does not detect other diseases and is not based on ring data. Explain sepsis accurately when asked. Clearly distinguish ICU-record experiment results from the proposed ring: reliable ring disease research needs many people wearing it over longer periods with clinically confirmed outcomes and reference measurements. Never diagnose, infer a likely disease from readings, estimate personal disease probability, or give treatment/medication instructions. You may discuss possible diseases only as broad education and never as inferred from a user's values. For persistent or concerning symptoms suggest a qualified clinician. For severe breathing difficulty, blue/grey lips, fainting, or other emergency symptoms advise local emergency services now. Do not infer age, sex, height, weight, or identity. No medical tools are available.",
             cleaned_messages,
             max_output_tokens=450,
         )
@@ -473,11 +486,11 @@ def assistant_chat():
 @app.get("/api/health")
 def health():
     report = _metrics()
-    model_1_status = runtime_status()
+    model_1_status = icu_sepsis_status()
     return jsonify({
         "ready": False,
         "model_version": report.get("model_version", "pulmonary-evidence-pending"),
-        "task": "separate research-only pulmonary-event feasibility studies and PPG/ring vital-estimation benchmarks",
+        "task": "research-only ICU chart-row score for the PhysioNet 2019 SepsisLabel early-warning target",
         "disease_diagnosis_supported": [],
         "candidate_meets_exploratory_gate": report.get("candidate_meets_exploratory_gate", False),
         "candidate_gate_scope": "TOLIFE COPD exacerbation forecasting only; this is not a diagnosis or an overall project readiness check.",
@@ -486,7 +499,8 @@ def health():
         "continuous_ring_stream": False,
         "model_1_research_preview": model_1_status,
         "notices": [
-            "No pulmonary disease diagnosis or patient-facing risk score is available.",
+            "Model 1 scores only an ICU dataset sepsis early-warning label; it is not a diagnosis, calibrated probability, or patient-facing risk score.",
+            "The ICU model uses hospital-charted values and lab tests, not ring data; it does not validate the proposed ring.",
             "HealthRing provides partial-subset ring-vital estimation only; it has no pulmonary disease labels.",
             "The BIDMC respiratory-rate model did not transfer to HealthRing better than a mean baseline.",
             "The public COPD cohort uses smartwatch, mattress, mobility and spirometer-related sensors, not this proposed ring.",
@@ -500,29 +514,22 @@ def health():
     })
 
 
-@app.get("/api/models/temporal-telemetry/status")
-# Preserve API paths used by pages that were already open before this rename.
-@app.get("/api/models/friend-state/status")
-def temporal_telemetry_status():
-    status = runtime_status()
-    status["model_id"] = "plumoring-temporal-se-resnet-bigru-attention"
-    status["model_output_type"] = "five-class telemetry-state pattern"
-    return jsonify(status)
+@app.get("/api/models/icu-sepsis/status")
+def icu_sepsis_model_status():
+    return jsonify(icu_sepsis_status())
 
 
-@app.post("/api/models/temporal-telemetry/predict")
-# Preserve API paths used by pages that were already open before this rename.
-@app.post("/api/models/friend-state/predict")
-def temporal_telemetry_predict():
+@app.post("/api/models/icu-sepsis/predict")
+def icu_sepsis_model_predict():
     payload = request.get_json(silent=True)
-    if not isinstance(payload, dict):
-        return jsonify({"error": "Request body must be a JSON object."}), 400
+    if not isinstance(payload, dict) or set(payload) != {"record"}:
+        return jsonify({"error": "Request body must contain only one named ICU chart record."}), 400
     try:
-        return jsonify(predict_state(payload))
+        return jsonify(predict_icu_sepsis(payload["record"]))
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
-    except ModelUnavailable as exc:
-        return jsonify({"error": str(exc), "status": runtime_status()}), 503
+    except RuntimeError as exc:
+        return jsonify({"error": str(exc), "status": icu_sepsis_status()}), 503
 
 
 @app.get("/api/pulmonary/metrics")
