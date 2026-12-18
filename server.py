@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 
 from flask import Flask, abort, jsonify, request, send_from_directory
 
-from icu_sepsis_model import predict as predict_icu_sepsis, status as icu_sepsis_status
+from icu_sepsis_model import predict as predict_icu_sepsis, status as icu_sepsis_status, validate_record as validate_icu_record
 
 
 ROOT = Path(__file__).resolve().parent
@@ -287,7 +287,12 @@ def assistant_status():
     })
 
 
-def _local_chat_answer(question: str, readings: list[dict[str, float]] | None = None) -> tuple[str, list[dict[str, str]]]:
+def _local_chat_answer(
+    question: str,
+    readings: list[dict[str, float]] | None = None,
+    icu_record: dict[str, float] | None = None,
+    icu_score: float | None = None,
+) -> tuple[str, list[dict[str, str]]]:
     """Answer a small, cited set of general questions without a remote AI key."""
     text = " ".join(question.lower().replace("’", "'").split())
     symptom_question = any(word in text for word in ("symptom", "simptom", "sign", "feel"))
@@ -389,6 +394,23 @@ def _local_chat_answer(question: str, readings: list[dict[str, float]] | None = 
             "asthma, COPD, bronchitis, pneumonia, sleep apnea, or how PlumoRing's research results work. "
             "I cannot diagnose a condition from readings."
         )
+    if icu_record:
+        field_names = {
+            "HR": "heart rate", "O2Sat": "oxygen saturation", "Temp": "body temperature",
+            "SBP": "systolic blood pressure", "MAP": "mean arterial pressure",
+            "DBP": "diastolic blood pressure", "Resp": "breathing rate", "EtCO2": "end-tidal carbon dioxide",
+            "BaseExcess": "base excess", "HCO3": "bicarbonate", "FiO2": "inspired oxygen fraction",
+            "pH": "blood acidity (pH)", "PaCO2": "arterial carbon dioxide pressure", "SaO2": "arterial oxygen saturation",
+            "BUN": "blood urea nitrogen", "Creatinine": "creatinine", "Glucose": "glucose", "Lactate": "lactate",
+            "Potassium": "potassium", "Hgb": "hemoglobin", "WBC": "white blood cell count",
+            "Platelets": "platelet count", "Age": "age as recorded in the dataset", "Gender": "dataset-coded gender",
+            "HospAdmTime": "hours from hospital admission", "ICULOS": "hours in ICU at the chart row",
+        }
+        field_list = ", ".join(f"{field_names.get(key, key)} ({key})" for key in sorted(icu_record))
+        answer += f" The current example attached to this chat contains {len(icu_record)} named ICU chart fields ({field_list})."
+        if icu_score is not None:
+            answer += f" Its matching model output is {icu_score:.4f} on an uncalibrated 0-to-1 classifier scale. This is not a percent chance: it only expresses the model's relative output for the dataset label, and there is no validated cutoff. A low score cannot rule out sepsis; a high score cannot confirm it."
+        answer += " The dataset label refers to an early-warning interval before clinician-recorded sepsis onset in ICU data. The model does not know whether readings were taken during exercise or at rest. These are hospital chart values, not ring readings; the form shows each measurement's unit, and I can explain the dataset target, but cannot determine a person's condition from this example."
     answer += "\n\nThis is general information, not a diagnosis or treatment plan."
     return answer, sources
 
@@ -447,6 +469,28 @@ def assistant_chat():
         return jsonify({"error": "The recent chat is too long. Clear the chat or shorten the messages."}), 400
     if not any(message["role"] == "user" for message in cleaned_messages):
         return jsonify({"error": "Add a user message before asking the chatbot."}), 400
+    icu_record = None
+    icu_score = None
+    if payload.get("icu_record") is not None:
+        try:
+            icu_record = validate_icu_record(payload["icu_record"])
+        except ValueError as exc:
+            return jsonify({"error": str(exc)}), 400
+    if payload.get("icu_score") is not None:
+        if icu_record is None:
+            return jsonify({"error": "Attach the current ICU chart row with its model score."}), 400
+        try:
+            icu_score = float(payload["icu_score"])
+        except (TypeError, ValueError):
+            return jsonify({"error": "The attached ICU model score must be numeric."}), 400
+        if not math.isfinite(icu_score) or not 0 <= icu_score <= 1:
+            return jsonify({"error": "The attached ICU model score is outside its valid numeric range."}), 400
+    icu_context = ""
+    if icu_record is not None:
+        icu_context = "\n\nThe user explicitly attached the current named ICU chart fields for an educational explanation. These are hospital chart data, not ring readings. Do not diagnose, infer a likely disease, or describe the model score as a personal probability."
+        icu_context += "\nICU chart fields: " + json.dumps(icu_record, separators=(",", ":"))
+        if icu_score is not None:
+            icu_context += f"\nLatest matching PhysioNet SepsisLabel raw score: {icu_score:.8f} (uncalibrated; not a probability, diagnosis, alert, or clinical threshold)."
     if _assistant_config() is None:
         question = next((message["content"] for message in reversed(cleaned_messages) if message["role"] == "user"), "")
         if not question:
@@ -457,7 +501,7 @@ def assistant_chat():
                 readings = _validated_readings(payload.get("readings"))
             except ValueError as exc:
                 return jsonify({"error": str(exc)}), 400
-        answer, sources = _local_chat_answer(question, readings)
+        answer, sources = _local_chat_answer(question, readings, icu_record, icu_score)
         return jsonify({"answer": answer, "mode": "local-reference", "sources": sources, "requested_language": language, "response_language": "en-IN"})
     readings_context = ""
     if include_history:
@@ -469,6 +513,11 @@ def assistant_chat():
         for message in reversed(cleaned_messages):
             if message["role"] == "user":
                 message["content"] += readings_context
+                break
+    if icu_context:
+        for message in reversed(cleaned_messages):
+            if message["role"] == "user":
+                message["content"] += icu_context
                 break
     try:
         answer = _assistant_text(

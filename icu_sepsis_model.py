@@ -53,8 +53,7 @@ def status() -> dict[str, Any]:
     }
 
 
-def predict(record: Any) -> dict[str, Any]:
-    global _model
+def validate_record(record: Any) -> dict[str, float]:
     if not isinstance(record, dict):
         raise ValueError("Provide one ICU chart record as a JSON object of named numeric fields.")
     unknown = sorted(set(record) - set(FEATURES))
@@ -84,6 +83,12 @@ def predict(record: Any) -> dict[str, Any]:
         raise ValueError("Enter at least one observed vital sign as well as any available ICU laboratory values.")
     if len(values) < 3:
         raise ValueError("Enter at least three observed values from the same ICU chart row. Blank fields are imputed from training medians.")
+    return values
+
+
+def predict(record: Any) -> dict[str, Any]:
+    global _model
+    values = validate_record(record)
     if _model is None:
         if not MODEL_PATH.is_file():
             raise RuntimeError("Saved ICU sepsis model is missing. Run scripts/train_physionet_sepsis_baseline.py with the dataset installed.")
